@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<meta name="author" content="Sarala Biswal">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LLM-powered Fraud Detection Architecture Diagrams</title>
+    <style>
+      body { margin:0; background:#f8fafc; color:#0f172a; font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+      header, main { max-width:1180px; margin:0 auto; padding:20px; }
+      header { border-bottom:1px solid #d7e0ea; background:#fff; }
+      h1 { margin:0; font-size:28px; }
+      p { color:#475569; }
+      .tabs { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 18px; }
+      button { min-height:36px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; font:inherit; font-weight:700; cursor:pointer; padding:0 12px; }
+      button.active { border-color:#0f766e; background:#ecfeff; color:#115e59; }
+      section { display:none; border:1px solid #d7e0ea; border-radius:8px; background:#fff; padding:16px; }
+      section.active { display:block; }
+      pre { overflow:auto; }
+      .about-grid { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(260px,.85fr); gap:16px; }
+      .about-grid article,.about-grid aside { border:1px solid #d7e0ea; border-radius:8px; padding:16px; }
+      .about-grid h3 { margin:0 0 8px; font-size:16px; }
+      .about-grid p,.about-grid li { color:#475569; }
+      .about-grid ul { margin:0; padding-left:18px; }
+      .about-grid li + li { margin-top:7px; }
+      @media (max-width:820px) { .about-grid { grid-template-columns:1fr; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>LLM-powered Fraud Detection Architecture Diagrams</h1>
+      <p>Mermaid views for blueprint 7.10 and the runnable fraud detection lab.</p>
+    </header>
+    <main>
+      <div class="tabs">
+        <button class="active" data-tab="logical">Logical</button>
+        <button data-tab="physical">Physical</button>
+        <button data-tab="runtime">Runtime</button>
+        <button data-tab="code">Code</button>
+        <button data-tab="about">About</button>
+      </div>
+      <section id="about">
+        <h2>About This Architecture</h2>
+        <div class="about-grid">
+          <article>
+            <h3>The Problem It Solves</h3>
+            <p>Fraud detection needs fast, explainable decisions over transaction facts, account history, behavior signals, and messy narrative evidence. An LLM can help summarize and reason over evidence, but it should not directly approve, hold, or decline money movement.</p>
+            <p>This architecture keeps deterministic signals and decision policy separate from the model reviewer. Ollama is optional; the important boundary is structured model assessment plus policy-owned side effects.</p>
+          </article>
+          <aside>
+            <h3>Technical Control Points</h3>
+            <ul>
+              <li><strong>Validation:</strong> malformed events stop early.</li>
+              <li><strong>Signals:</strong> hard facts ground the review.</li>
+              <li><strong>LLM:</strong> produces structured assessment, not side effects.</li>
+              <li><strong>Policy:</strong> owns approve, challenge, hold, and decline.</li>
+              <li><strong>Cases:</strong> risky events create analyst evidence.</li>
+              <li><strong>Audit:</strong> record signals, model version, policy decision, and trace evidence.</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+      <section id="logical" class="active">
+        <h2>Logical View</h2>
+        <pre class="mermaid">
+flowchart LR
+  Event[Transaction Event] --> Service[Fraud Detection Service]
+  Service --> Idem[Idempotency Check]
+  Idem --> Validate[Transaction Validation]
+  Validate --> Signals[Deterministic Fraud Signals]
+  Signals --> LLM[LLM-style Reviewer]
+  LLM --> Policy[Fraud Decision Policy]
+  Policy --> Case[Analyst Case Queue]
+  Policy --> Controls[Payment Controls]
+  Case --> Audit[Audit]
+  Controls --> Audit
+  Policy --> Audit
+  Audit --> Response[Stable Fraud Decision]
+        </pre>
+      </section>
+      <section id="physical">
+        <h2>Physical View</h2>
+        <pre class="mermaid">
+flowchart TB
+  Payment[Payment Processor] --> API[Fraud Decision API]
+  API --> Service[Fraud Detection Service]
+  Service --> Features[(Online Feature Store)]
+  Service --> Rules[Signal and Hard Rule Engine]
+  Service --> Gateway[LLM or AI Gateway]
+  Gateway --> Ollama[Optional Local Ollama]
+  Gateway --> Cloud[Governed Cloud Model]
+  Service --> Policy[Decision Policy Engine]
+  Service --> Cases[Fraud Case System]
+  Service --> Controls[Payment Control System]
+  Service --> Audit[(Audit Store)]
+  Service --> Metrics[Metrics and Traces]
+  Cases --> Analyst[Fraud Analyst Workflow]
+  Analyst --> Outcomes[Resolution Outcomes]
+  Outcomes --> Evaluation[Model and Policy Evaluation]
+        </pre>
+      </section>
+      <section id="runtime">
+        <h2>Runtime Sequence</h2>
+        <pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant P as Payment Processor
+  participant S as Fraud Service
+  participant V as Validator
+  participant R as Signal Engine
+  participant L as LLM Reviewer
+  participant D as Decision Policy
+  participant C as Case Queue
+  participant H as Payment Controls
+  participant A as Audit
+  P->>S: Transaction event
+  S->>S: Check idempotency key
+  S->>V: Validate transaction shape
+  alt Invalid event
+    S->>A: Write policy_denied audit
+    S-->>P: policy_denied
+  else Valid event
+    S->>R: Extract fraud signals
+    S->>L: Assess structured evidence
+    S->>D: Decide action from signals and assessment
+    alt Challenge hold or decline
+      S->>C: Create analyst case
+    end
+    alt Hold
+      S->>H: Hold transaction
+    else Decline
+      S->>H: Decline transaction
+    end
+    S->>A: Write terminal audit
+    S-->>P: Fraud decision
+  end
+        </pre>
+      </section>
+      <section id="code">
+        <h2>Code Calling Sequence</h2>
+        <pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant Test as test_llm_fraud_detection.py
+  participant Account as AccountContext
+  participant Txn as TransactionEvent
+  participant Service as LlmFraudDetectionService
+  participant Policy as policy.py
+  participant Signals as FraudSignalExtractor
+  participant LLM as DeterministicLlmFraudReviewer
+  participant Cases as FraudCaseQueue
+  participant Holds as TransactionHoldStore
+  participant Audit as AuditLog
+  Test->>Account: 01. AccountContext(...)
+  Test->>Txn: 02. TransactionEvent(...)
+  Test->>Service: 03. evaluate(event)
+  Service->>Policy: 04. evaluate_event(event)
+  Service->>Signals: 05. extract(event, policy)
+  Service->>LLM: 06. assess(event, signals)
+  Service->>Policy: 07. decide(event, signals, assessment)
+  opt challenge hold or decline
+    Service->>Cases: 08. add(FraudCase)
+  end
+  opt hold
+    Service->>Holds: 09. hold(transaction_id)
+  end
+  opt decline
+    Service->>Holds: 10. decline(transaction_id)
+  end
+  Service->>Audit: 11. write(event, decision, signals, assessment)
+  Service-->>Test: 12. FraudDetectionResult
+        </pre>
+      </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.initialize({ startOnLoad: true, securityLevel: "loose" });
+      document.querySelectorAll("button[data-tab]").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll("button[data-tab]").forEach((item) => item.classList.remove("active"));
+          document.querySelectorAll("section").forEach((section) => section.classList.remove("active"));
+          button.classList.add("active");
+          document.getElementById(button.dataset.tab).classList.add("active");
+        });
+      });
+    </script>
+  <footer class="author-attribution" style="border-top:1px solid #cbd5e1;color:#475569;font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;margin:48px auto 0;max-width:980px;padding:16px 24px 32px;">
+Author: <a href="https://www.linkedin.com/in/saralabiswal">Sarala Biswal</a> | <a href="https://github.com/saralabiswal">GitHub</a>
+</footer>
+</body>
+</html>

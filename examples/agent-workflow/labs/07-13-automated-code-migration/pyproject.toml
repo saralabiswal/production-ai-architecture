@@ -1,0 +1,6 @@
+[project]
+name = "automated-code-migration-lab"
+version = "0.1.0"
+description = "Dependency-light automated code migration architecture lab"
+requires-python = ">=3.11"
+dependencies = []

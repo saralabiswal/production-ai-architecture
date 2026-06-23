@@ -1,0 +1,10 @@
+[project]
+name = "latency-quality-router-example"
+version = "0.1.0"
+description = "Dependency-light latency quality router reference implementation"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+aws = ["boto3"]
+oci = ["oci"]

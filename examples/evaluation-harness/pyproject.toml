@@ -1,0 +1,6 @@
+[project]
+name = "evaluation-harness-example"
+version = "0.1.0"
+description = "Dependency-light AI evaluation harness reference implementation"
+requires-python = ">=3.11"
+dependencies = []

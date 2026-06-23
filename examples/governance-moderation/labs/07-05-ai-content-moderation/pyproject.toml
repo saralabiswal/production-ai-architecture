@@ -1,0 +1,6 @@
+[project]
+name = "ai-content-moderation-lab"
+version = "0.1.0"
+description = "Dependency-light AI content moderation architecture lab"
+requires-python = ">=3.11"
+dependencies = []

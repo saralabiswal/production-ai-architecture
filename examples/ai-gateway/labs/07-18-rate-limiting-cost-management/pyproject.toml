@@ -1,0 +1,5 @@
+[project]
+name = "rate-limiting-cost-management-lab"
+version = "0.1.0"
+requires-python = ">=3.11"
+description = "Runnable teaching lab for rate limiting and cost management."

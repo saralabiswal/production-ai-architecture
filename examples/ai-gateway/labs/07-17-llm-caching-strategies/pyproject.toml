@@ -1,0 +1,5 @@
+[project]
+name = "llm-caching-strategies-lab"
+version = "0.1.0"
+requires-python = ">=3.11"
+description = "Runnable teaching lab for LLM caching strategies."

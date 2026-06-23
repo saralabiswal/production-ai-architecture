@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<meta name="author" content="Sarala Biswal">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Latency Quality Router Workbench</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header>
+      <div>
+        <p class="eyebrow">Blueprint 7.16</p>
+        <h1>Latency Quality Router Workbench</h1>
+        <p class="subtitle">Explore how task type, risk, latency budget, cache, retrieval, model route, validation, fallback, and audit interact.</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel">
+        <div class="toolbar">
+          <button data-scenario="fast">Fast Classification</button>
+          <button data-scenario="grounded">Grounded Answer</button>
+          <button data-scenario="budget">Tight Budget</button>
+          <button data-scenario="timeout">Provider Timeout</button>
+          <button data-scenario="review">Human Review</button>
+        </div>
+        <textarea id="payload" spellcheck="false"></textarea>
+        <button id="send">Send Request</button>
+      </section>
+
+      <section class="grid">
+        <div class="panel">
+          <h2>Response</h2>
+          <pre id="response">{}</pre>
+        </div>
+        <div class="panel">
+          <h2>Decision Flow</h2>
+          <ol id="flow"></ol>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Recent Audit Events</h2>
+        <pre id="audit">{}</pre>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  <footer class="author-attribution" style="border-top:1px solid #cbd5e1;color:#475569;font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;margin:48px auto 0;max-width:980px;padding:16px 24px 32px;">
+Author: <a href="https://www.linkedin.com/in/saralabiswal">Sarala Biswal</a> | <a href="https://github.com/saralabiswal">GitHub</a>
+</footer>
+</body>
+</html>
+

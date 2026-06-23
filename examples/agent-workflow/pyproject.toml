@@ -1,0 +1,6 @@
+[project]
+name = "agent-workflow-example"
+version = "0.1.0"
+description = "Dependency-light bounded agent workflow reference implementation"
+requires-python = ">=3.11"
+dependencies = []

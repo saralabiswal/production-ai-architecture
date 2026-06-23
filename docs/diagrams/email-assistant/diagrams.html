@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<meta name="author" content="Sarala Biswal">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Email Assistant Architecture Diagrams</title>
+    <style>
+      body { margin:0; background:#f8fafc; color:#0f172a; font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+      header, main { max-width:1180px; margin:0 auto; padding:20px; }
+      header { border-bottom:1px solid #d7e0ea; background:#fff; }
+      h1 { margin:0; font-size:28px; }
+      p { color:#475569; }
+      .tabs { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 18px; }
+      button { min-height:36px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; font:inherit; font-weight:700; cursor:pointer; padding:0 12px; }
+      button.active { border-color:#0f766e; background:#ecfeff; color:#115e59; }
+      section { display:none; border:1px solid #d7e0ea; border-radius:8px; background:#fff; padding:16px; }
+      section.active { display:block; }
+      pre { overflow:auto; }
+      .about-grid { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(260px,.85fr); gap:16px; }
+      .about-grid article,.about-grid aside { border:1px solid #d7e0ea; border-radius:8px; padding:16px; }
+      .about-grid h3 { margin:0 0 8px; font-size:16px; }
+      .about-grid p,.about-grid li { color:#475569; }
+      .about-grid ul { margin:0; padding-left:18px; }
+      .about-grid li + li { margin-top:7px; }
+      @media (max-width:820px) { .about-grid { grid-template-columns:1fr; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Email Assistant Architecture Diagrams</h1>
+      <p>Mermaid views for blueprint 7.8 and the runnable email assistant lab.</p>
+    </header>
+    <main>
+      <div class="tabs">
+        <button class="active" data-tab="logical">Logical</button>
+        <button data-tab="physical">Physical</button>
+        <button data-tab="runtime">Runtime</button>
+        <button data-tab="code">Code</button>
+        <button data-tab="about">About</button>
+      </div>
+      <section id="about">
+        <h2>About This Architecture</h2>
+        <div class="about-grid">
+          <article>
+            <h3>The Problem It Solves</h3>
+            <p>An email assistant helps a user triage, draft, and organize mailbox work. The hard part is controlling autonomy: reading a message is different from drafting, and drafting is different from sending or creating side effects.</p>
+            <p>This architecture keeps request policy and action policy separate so risky emails or tools route to review before anything executes.</p>
+          </article>
+          <aside>
+            <h3>Technical Control Points</h3>
+            <ul>
+              <li><strong>Mailbox:</strong> read only the requested message.</li>
+              <li><strong>Policy:</strong> block external send and sensitive content.</li>
+              <li><strong>Intent:</strong> classify into bounded workflow paths.</li>
+              <li><strong>Tools:</strong> execute only approved safe side effects.</li>
+              <li><strong>Draft:</strong> return a user-reviewed draft, not an automatic send.</li>
+              <li><strong>Audit:</strong> record status, intent, tool, and reason codes.</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+      <section id="logical" class="active">
+        <h2>Logical View</h2>
+        <pre class="mermaid">
+flowchart LR
+  User[Mailbox Owner] --> Service[Email Assistant Service]
+  Service --> Idem[Idempotency Check]
+  Idem --> Mailbox[Mailbox Lookup]
+  Mailbox --> ReqPolicy[Request Policy]
+  ReqPolicy --> Intent[Intent Classification]
+  Intent --> Context[Context Retrieval]
+  Context --> Planner[Action Planner]
+  Planner --> ActionPolicy[Action Policy]
+  ActionPolicy --> Tools[Safe Tools]
+  ActionPolicy --> Draft[Draft Composer]
+  Tools --> Draft
+  Draft --> Audit[Audit]
+  Audit --> Response[Stable Response]
+        </pre>
+      </section>
+      <section id="physical">
+        <h2>Physical View</h2>
+        <pre class="mermaid">
+flowchart TB
+  Client[Mail Client Extension] --> API[Assistant API]
+  API --> Service[Email Assistant Service]
+  Service --> Mail[(Mailbox Provider)]
+  Service --> Identity[Identity and Consent]
+  Service --> Policy[Policy Engine]
+  Service --> Model[Intent and Draft Model]
+  Service --> Context[(Approved Context Store)]
+  Service --> Calendar[Calendar Provider]
+  Service --> Tasks[Task Provider]
+  Service --> Approval[Approval Queue]
+  Service --> Audit[(Audit Store)]
+  Service --> Metrics[Metrics and Traces]
+        </pre>
+      </section>
+      <section id="runtime">
+        <h2>Runtime Sequence</h2>
+        <pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant C as Client
+  participant S as Email Assistant
+  participant M as Mailbox
+  participant P as Policy
+  participant I as Intent Classifier
+  participant X as Context Store
+  participant A as Action Planner
+  participant T as Tools
+  participant L as Audit
+  C->>S: Assist with message_id
+  S->>S: Check idempotency key
+  S->>M: Load message
+  S->>P: Evaluate request policy
+  alt Request denied or review
+    S->>L: Write terminal audit
+    S-->>C: policy_denied or waiting_review
+  else Allowed
+    S->>I: Classify email intent
+    S->>X: Retrieve approved context
+    S->>A: Propose bounded action
+    S->>P: Evaluate action policy
+    alt Action needs review
+      S->>L: Write waiting_review audit
+      S-->>C: waiting_review
+    else Action allowed
+      opt Tool proposed
+        S->>T: Execute approved safe tool
+      end
+      S->>S: Compose draft
+      S->>L: Write completed audit
+      S-->>C: Draft and tool result
+    end
+  end
+        </pre>
+      </section>
+      <section id="code">
+        <h2>Code Calling Sequence</h2>
+        <pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant Test as test_email_assistant.py
+  participant Msg as EmailMessage
+  participant Req as EmailRequest
+  participant Service as EmailAssistantService
+  participant Mailbox as MailboxStore
+  participant Policy as policy.py
+  participant Intent as EmailIntentClassifier
+  participant Context as EmailContextStore
+  participant Planner as EmailActionPlanner
+  participant Tools as EmailToolExecutor
+  participant Drafting as EmailDraftComposer
+  participant Audit as AuditLog
+  Test->>Msg: 01. EmailMessage(...)
+  Test->>Service: 02. ingest(messages)
+  Test->>Req: 03. EmailRequest(...)
+  Test->>Service: 04. handle(request)
+  Service->>Mailbox: 05. get(message_id)
+  Service->>Policy: 06. evaluate_request(request, message)
+  Service->>Intent: 07. classify(message)
+  Service->>Context: 08. retrieve(message, intent)
+  Service->>Planner: 09. plan(message, intent)
+  Service->>Policy: 10. evaluate_action(...)
+  opt action allowed
+    Service->>Tools: 11. execute(action)
+  end
+  Service->>Drafting: 12. compose(...)
+  Service->>Audit: 13. write(AuditEvent)
+  Service-->>Test: 14. EmailAssistantResponse
+        </pre>
+      </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.initialize({ startOnLoad: true, securityLevel: "loose" });
+      document.querySelectorAll("button[data-tab]").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll("button[data-tab]").forEach((item) => item.classList.remove("active"));
+          document.querySelectorAll("section").forEach((section) => section.classList.remove("active"));
+          button.classList.add("active");
+          document.getElementById(button.dataset.tab).classList.add("active");
+        });
+      });
+    </script>
+  <footer class="author-attribution" style="border-top:1px solid #cbd5e1;color:#475569;font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;margin:48px auto 0;max-width:980px;padding:16px 24px 32px;">
+Author: <a href="https://www.linkedin.com/in/saralabiswal">Sarala Biswal</a> | <a href="https://github.com/saralabiswal">GitHub</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,6 @@
+[project]
+name = "llm-fraud-detection-lab"
+version = "0.1.0"
+description = "Dependency-light LLM-powered fraud detection architecture lab"
+requires-python = ">=3.11"
+dependencies = []

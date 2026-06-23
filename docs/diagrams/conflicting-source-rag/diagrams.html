@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<meta name="author" content="Sarala Biswal">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Conflicting-source RAG Architecture Diagrams</title>
+    <style>
+      body { margin:0; background:#f8fafc; color:#0f172a; font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+      header, main { max-width:1180px; margin:0 auto; padding:20px; }
+      header { border-bottom:1px solid #d7e0ea; background:#fff; }
+      h1 { margin:0; font-size:28px; }
+      p { color:#475569; }
+      .tabs { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 18px; }
+      button { min-height:36px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; font:inherit; font-weight:700; cursor:pointer; padding:0 12px; }
+      button.active { border-color:#0f766e; background:#ecfeff; color:#115e59; }
+      section { display:none; border:1px solid #d7e0ea; border-radius:8px; background:#fff; padding:16px; }
+      section.active { display:block; }
+      pre { overflow:auto; }
+      .about-grid { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(260px,.85fr); gap:16px; }
+      .about-grid article,.about-grid aside { border:1px solid #d7e0ea; border-radius:8px; padding:16px; }
+      .about-grid h3 { margin:0 0 8px; font-size:16px; }
+      .about-grid p,.about-grid li { color:#475569; }
+      .about-grid ul { margin:0; padding-left:18px; }
+      .about-grid li + li { margin-top:7px; }
+      @media (max-width:820px) { .about-grid { grid-template-columns:1fr; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Conflicting-source RAG Architecture Diagrams</h1>
+      <p>Mermaid views for blueprint 7.25 and the runnable conflict-aware RAG lab.</p>
+    </header>
+    <main>
+      <div class="tabs">
+        <button class="active" data-tab="logical">Logical</button>
+        <button data-tab="physical">Physical</button>
+        <button data-tab="runtime">Runtime</button>
+        <button data-tab="code">Code</button>
+        <button data-tab="about">About</button>
+      </div>
+      <section id="about">
+        <h2>About This Architecture</h2>
+        <div class="about-grid">
+          <article>
+            <h3>The Problem It Solves</h3>
+            <p>RAG systems often retrieve sources that disagree. A weak system hides that conflict and produces a confident answer; a safer system preserves the disagreement and routes it to review.</p>
+            <p>This architecture retrieves accessible evidence, extracts claims, groups disagreements, and only answers when the evidence agrees.</p>
+          </article>
+          <aside>
+            <h3>Technical Control Points</h3>
+            <ul>
+              <li><strong>Access:</strong> retrieve only permitted sources.</li>
+              <li><strong>Claims:</strong> normalize evidence into comparable statements.</li>
+              <li><strong>Conflict:</strong> distinct claims trigger review.</li>
+              <li><strong>No-answer:</strong> missing evidence is explicit.</li>
+              <li><strong>Citations:</strong> responses carry source IDs.</li>
+              <li><strong>Audit:</strong> claims and decisions are traceable.</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+      <section id="logical" class="active"><h2>Logical View</h2><pre class="mermaid">
+flowchart LR
+  Question[Question] --> Service[Conflict-aware RAG Service]
+  Service --> Access[Access Gate]
+  Access --> Retrieval[Evidence Retrieval]
+  Retrieval --> Claims[Claim Extraction]
+  Claims --> Conflict[Conflict Detection]
+  Conflict --> Answer[Answer or Review Text]
+  Answer --> Audit[Audit]
+  Audit --> Response[RAG Response]
+      </pre></section>
+      <section id="physical"><h2>Physical View</h2><pre class="mermaid">
+flowchart TB
+  User[User] --> API[RAG API]
+  API --> Auth[Access Policy]
+  API --> Search[(Search Index)]
+  API --> Claims[Claim Extractor]
+  API --> Policy[Conflict Policy]
+  API --> Review[Review Queue]
+  API --> Audit[(Audit Store)]
+  Sources[Source Systems] --> Search
+  Reviewers[Reviewers] --> Review
+      </pre></section>
+      <section id="runtime"><h2>Runtime Sequence</h2><pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant C as Client
+  participant S as RAG Service
+  participant R as Retriever
+  participant X as Conflict Detector
+  participant G as Answer Composer
+  participant A as Audit
+  C->>S: Ask question
+  S->>S: Check idempotency key
+  S->>R: Retrieve accessible evidence
+  S->>X: Analyze claims
+  alt Claims conflict
+    S->>G: Compose review-required answer
+    S->>A: Write needs_review audit
+    S-->>C: needs_review
+  else Claims agree
+    S->>G: Compose answer
+    S->>A: Write answered audit
+    S-->>C: answered
+  end
+      </pre></section>
+      <section id="code"><h2>Code Calling Sequence</h2><pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant Test as test_conflicting_source_rag.py
+  participant Req as RagRequest
+  participant Service as ConflictingSourceRagService
+  participant Retriever as EvidenceRetriever
+  participant Detector as ConflictDetector
+  participant Composer as ConflictAwareAnswerComposer
+  participant Audit as AuditLog
+  Test->>Req: 01. RagRequest(...)
+  Test->>Service: 02. answer(request)
+  Service->>Service: 03. check idempotency cache
+  Service->>Retriever: 04. retrieve(request)
+  Service->>Detector: 05. analyze(chunks)
+  Service->>Composer: 06. compose(request, chunks, report)
+  Service->>Audit: 07. write(...)
+  Service-->>Test: 08. RagResponse
+      </pre></section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.initialize({ startOnLoad: true, securityLevel: "loose" });
+      document.querySelectorAll("button[data-tab]").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll("button[data-tab]").forEach((item) => item.classList.remove("active"));
+          document.querySelectorAll("section").forEach((section) => section.classList.remove("active"));
+          button.classList.add("active");
+          document.getElementById(button.dataset.tab).classList.add("active");
+        });
+      });
+    </script>
+  <footer class="author-attribution" style="border-top:1px solid #cbd5e1;color:#475569;font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;margin:48px auto 0;max-width:980px;padding:16px 24px 32px;">
+Author: <a href="https://www.linkedin.com/in/saralabiswal">Sarala Biswal</a> | <a href="https://github.com/saralabiswal">GitHub</a>
+</footer>
+</body>
+</html>

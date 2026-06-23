@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<meta name="author" content="Sarala Biswal">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Meeting Summarizer Architecture Diagrams</title>
+    <style>
+      body { margin:0; background:#f8fafc; color:#0f172a; font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+      header, main { max-width:1180px; margin:0 auto; padding:20px; }
+      header { border-bottom:1px solid #d7e0ea; background:#fff; }
+      h1 { margin:0; font-size:28px; }
+      p { color:#475569; }
+      .tabs { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 18px; }
+      button { min-height:36px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; font:inherit; font-weight:700; cursor:pointer; padding:0 12px; }
+      button.active { border-color:#0f766e; background:#ecfeff; color:#115e59; }
+      section { display:none; border:1px solid #d7e0ea; border-radius:8px; background:#fff; padding:16px; }
+      section.active { display:block; }
+      pre { overflow:auto; }
+      .about-grid { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(260px,.85fr); gap:16px; }
+      .about-grid article,.about-grid aside { border:1px solid #d7e0ea; border-radius:8px; padding:16px; }
+      .about-grid h3 { margin:0 0 8px; font-size:16px; }
+      .about-grid p,.about-grid li { color:#475569; }
+      .about-grid ul { margin:0; padding-left:18px; }
+      .about-grid li + li { margin-top:7px; }
+      @media (max-width:820px) { .about-grid { grid-template-columns:1fr; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Meeting Summarizer Architecture Diagrams</h1>
+      <p>Mermaid views for blueprint 7.28 and the runnable meeting summarizer lab.</p>
+    </header>
+    <main>
+      <div class="tabs">
+        <button class="active" data-tab="logical">Logical</button>
+        <button data-tab="physical">Physical</button>
+        <button data-tab="runtime">Runtime</button>
+        <button data-tab="code">Code</button>
+        <button data-tab="about">About</button>
+      </div>
+      <section id="about">
+        <h2>About This Architecture</h2>
+        <div class="about-grid">
+          <article>
+            <h3>The Problem It Solves</h3>
+            <p>At scale, meeting summarization is not one prompt. It is access control, queueing, transcript chunking, map-reduce summarization, action extraction, artifact storage, and audit.</p>
+            <p>This architecture protects interactive capacity by queueing bulk jobs while keeping the same policy and audit controls.</p>
+          </article>
+          <aside>
+            <h3>Technical Control Points</h3>
+            <ul>
+              <li><strong>Access:</strong> requester groups must match meeting groups.</li>
+              <li><strong>Scheduling:</strong> bulk jobs are queued.</li>
+              <li><strong>Chunking:</strong> transcript is split into bounded units.</li>
+              <li><strong>Map-reduce:</strong> chunk summaries become final summary.</li>
+              <li><strong>Actions:</strong> action items are extracted separately.</li>
+              <li><strong>Audit:</strong> terminal status is recorded.</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+      <section id="logical" class="active"><h2>Logical View</h2><pre class="mermaid">
+flowchart LR
+  Request[Summarization Request] --> Service[Meeting Summarizer]
+  Service --> Policy[Access and Priority Policy]
+  Policy --> Scheduler[Batch Scheduler]
+  Scheduler --> Chunking[Transcript Chunking]
+  Chunking --> Map[Chunk Summaries]
+  Map --> Reduce[Reduced Summary]
+  Reduce --> Actions[Action Extraction]
+  Actions --> Audit[Audit]
+  Audit --> Response[Summary Response]
+      </pre></section>
+      <section id="physical"><h2>Physical View</h2><pre class="mermaid">
+flowchart TB
+  App[Meeting App] --> API[Summary API]
+  API --> Access[Meeting Access Service]
+  API --> Queue[(Summarization Queue)]
+  Queue --> Workers[Summary Workers]
+  Workers --> Transcript[(Transcript Store)]
+  Workers --> Model[Summary Model]
+  Workers --> Artifacts[(Summary Store)]
+  Workers --> Audit[(Audit Store)]
+  Ops[Operations] --> Queue
+      </pre></section>
+      <section id="runtime"><h2>Runtime Sequence</h2><pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant C as Client
+  participant S as Summarizer
+  participant P as Policy
+  participant Q as Scheduler
+  participant H as Chunker
+  participant M as Chunk Summarizer
+  participant R as Reducer
+  participant A as Audit
+  C->>S: Submit meeting summary job
+  S->>S: Check idempotency key
+  S->>P: Validate access and priority
+  alt Denied
+    S->>A: Write policy_denied audit
+    S-->>C: policy_denied
+  else Bulk
+    S->>Q: Enqueue job
+    S->>A: Write queued audit
+    S-->>C: queued
+  else Normal
+    S->>H: Chunk transcript
+    S->>M: Summarize chunks
+    S->>R: Reduce final summary
+    S->>A: Write completed audit
+    S-->>C: Summary response
+  end
+      </pre></section>
+      <section id="code"><h2>Code Calling Sequence</h2><pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant Test as test_meeting_summarizer.py
+  participant Req as SummarizeRequest
+  participant Service as MeetingSummarizerService
+  participant Policy as policy.py
+  participant Scheduler as BatchScheduler
+  participant Chunker as TranscriptChunker
+  participant ChunkSummary as ChunkSummarizer
+  participant Reducer as SummaryReducer
+  participant Actions as ActionItemExtractor
+  participant Audit as AuditLog
+  Test->>Req: 01. SummarizeRequest(...)
+  Test->>Service: 02. summarize(request)
+  Service->>Service: 03. check idempotency cache
+  Service->>Policy: 04. evaluate_request(request)
+  Service->>Scheduler: 05. should_queue(request)
+  Service->>Chunker: 06. chunk(transcript)
+  Service->>ChunkSummary: 07. summarize(chunk)
+  Service->>Reducer: 08. reduce(title, chunk_summaries)
+  Service->>Actions: 09. extract(transcript)
+  Service->>Audit: 10. write(...)
+  Service-->>Test: 11. SummaryResponse
+      </pre></section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.initialize({ startOnLoad: true, securityLevel: "loose" });
+      document.querySelectorAll("button[data-tab]").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll("button[data-tab]").forEach((item) => item.classList.remove("active"));
+          document.querySelectorAll("section").forEach((section) => section.classList.remove("active"));
+          button.classList.add("active");
+          document.getElementById(button.dataset.tab).classList.add("active");
+        });
+      });
+    </script>
+  <footer class="author-attribution" style="border-top:1px solid #cbd5e1;color:#475569;font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;margin:48px auto 0;max-width:980px;padding:16px 24px 32px;">
+Author: <a href="https://www.linkedin.com/in/saralabiswal">Sarala Biswal</a> | <a href="https://github.com/saralabiswal">GitHub</a>
+</footer>
+</body>
+</html>

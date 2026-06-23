@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<meta name="author" content="Sarala Biswal">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Automated Code Migration Architecture Diagrams</title>
+    <style>
+      body { margin:0; background:#f8fafc; color:#0f172a; font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+      header, main { max-width:1180px; margin:0 auto; padding:20px; }
+      header { border-bottom:1px solid #d7e0ea; background:#fff; }
+      h1 { margin:0; font-size:28px; }
+      p { color:#475569; }
+      .tabs { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 18px; }
+      button { min-height:36px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; font:inherit; font-weight:700; cursor:pointer; padding:0 12px; }
+      button.active { border-color:#0f766e; background:#ecfeff; color:#115e59; }
+      section { display:none; border:1px solid #d7e0ea; border-radius:8px; background:#fff; padding:16px; }
+      section.active { display:block; }
+      pre { overflow:auto; }
+      .about-grid { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(260px,.85fr); gap:16px; }
+      .about-grid article,.about-grid aside { border:1px solid #d7e0ea; border-radius:8px; padding:16px; }
+      .about-grid p,.about-grid li { color:#475569; }
+      @media (max-width:820px) { .about-grid { grid-template-columns:1fr; } }
+    </style>
+  </head>
+  <body>
+    <header><h1>Automated Code Migration Architecture Diagrams</h1><p>Mermaid views for blueprint 7.13 and the runnable migration lab.</p></header>
+    <main>
+      <div class="tabs">
+        <button class="active" data-tab="logical">Logical</button>
+        <button data-tab="physical">Physical</button>
+        <button data-tab="runtime">Runtime</button>
+        <button data-tab="code">Code</button>
+        <button data-tab="about">About</button>
+      </div>
+      <section id="about">
+        <h2>About This Architecture</h2>
+        <div class="about-grid">
+          <article><h3>The Problem It Solves</h3><p>Automated migration changes production code at scale. The system must constrain scope, apply repeatable transforms, review generated changes, run tests, route risky work to humans, and audit every terminal outcome.</p></article>
+          <aside><h3>Control Points</h3><ul><li>Policy validates migration and target files.</li><li>Snapshot limits repository context.</li><li>Transforms create reviewable changes.</li><li>Review and tests gate merge.</li><li>Audit records changed files and reasons.</li></ul></aside>
+        </div>
+      </section>
+      <section id="logical" class="active"><h2>Logical View</h2><pre class="mermaid">flowchart LR
+  Request[Migration Request] --> Service[Migration Service]
+  Service --> Policy[Request Policy]
+  Policy --> Snapshot[Repository Snapshot]
+  Snapshot --> Plan[Migration Plan]
+  Plan --> Transform[Transform Engine]
+  Transform --> Review[Static Review]
+  Review --> Tests[Test Gate]
+  Tests --> Merge[Merge Gate]
+  Merge --> Audit[Audit]
+  Audit --> Response[Migration Result]</pre></section>
+      <section id="physical"><h2>Physical View</h2><pre class="mermaid">flowchart TB
+  UI[Migration Console] --> API[Migration API]
+  API --> Service[Migration Orchestrator]
+  Service --> Repo[Repository Service]
+  Service --> Recipes[(Recipe Registry)]
+  Service --> Transform[Transform Engine]
+  Service --> Review[Static Review]
+  Service --> CI[Continuous Integration]
+  Service --> Owners[Code Owner Review]
+  Service --> Audit[(Audit Store)]</pre></section>
+      <section id="runtime"><h2>Runtime Sequence</h2><pre class="mermaid">sequenceDiagram
+  autonumber
+  participant C as Client
+  participant S as Migration Service
+  participant P as Policy
+  participant R as Repository
+  participant M as Planner
+  participant T as Transform
+  participant V as Review
+  participant CI as Tests
+  participant A as Audit
+  C->>S: Submit migration request
+  S->>P: Validate request
+  S->>R: Snapshot files
+  S->>M: Build migration plan
+  S->>T: Transform files
+  S->>V: Static review
+  alt Needs review or denied
+    S->>A: Audit terminal result
+    S-->>C: review or denied
+  else Auto merge
+    S->>CI: Run tests
+    S->>R: Merge changes
+    S->>A: Audit merged result
+    S-->>C: merged
+  end</pre></section>
+      <section id="code"><h2>Code Calling Sequence</h2><pre class="mermaid">sequenceDiagram
+  autonumber
+  participant Test as test_automated_code_migration.py
+  participant Req as MigrationRequest
+  participant Service as AutomatedCodeMigrationService
+  participant Policy as policy.py
+  participant Repo as InMemoryRepository
+  participant Planner as MigrationPlanner
+  participant Transform as MigrationTransformEngine
+  participant Review as MigrationReviewer
+  participant Tests as MigrationTestRunner
+  participant Audit as AuditLog
+  Test->>Req: 01. MigrationRequest(...)
+  Test->>Service: 02. run(request)
+  Service->>Policy: 03. evaluate_request(request)
+  Service->>Repo: 04. snapshot(target_files)
+  Service->>Planner: 05. plan(request, files)
+  Service->>Transform: 06. transform(plan, files)
+  Service->>Review: 07. review(changes)
+  Service->>Policy: 08. evaluate_findings(...)
+  opt auto_merge
+    Service->>Tests: 09. run(changes)
+    Service->>Repo: 10. merge(changes)
+  end
+  Service->>Audit: 11. write(...)
+  Service-->>Test: 12. MigrationResult</pre></section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.initialize({ startOnLoad: true, securityLevel: "loose" });
+      document.querySelectorAll("button[data-tab]").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll("button[data-tab]").forEach((item) => item.classList.remove("active"));
+          document.querySelectorAll("section").forEach((section) => section.classList.remove("active"));
+          button.classList.add("active");
+          document.getElementById(button.dataset.tab).classList.add("active");
+        });
+      });
+    </script>
+  <footer class="author-attribution" style="border-top:1px solid #cbd5e1;color:#475569;font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;margin:48px auto 0;max-width:980px;padding:16px 24px 32px;">
+Author: <a href="https://www.linkedin.com/in/saralabiswal">Sarala Biswal</a> | <a href="https://github.com/saralabiswal">GitHub</a>
+</footer>
+</body>
+</html>

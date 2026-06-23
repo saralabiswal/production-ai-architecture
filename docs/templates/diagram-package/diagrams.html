@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<meta name="author" content="Sarala Biswal">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Scenario Architecture Diagrams</title>
+    <style>
+      body {
+        margin: 0;
+        background: #f5f7fb;
+        color: #162033;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      header,
+      main {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 18px 22px;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        border-bottom: 1px solid #d7e0ea;
+        background: #fff;
+      }
+
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+
+      p {
+        color: #5d6b82;
+      }
+
+      .tabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      button {
+        min-height: 36px;
+        border: 1px solid #d7e0ea;
+        border-radius: 8px;
+        background: #fff;
+        padding: 0 12px;
+        font: inherit;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      button.active {
+        border-color: #0f766e;
+        background: #ecfeff;
+        color: #115e59;
+      }
+
+      .diagram-card {
+        display: none;
+        border: 1px solid #d7e0ea;
+        border-radius: 8px;
+        background: #fff;
+        overflow: hidden;
+      }
+
+      .diagram-card.active {
+        display: block;
+      }
+
+      .diagram-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 1px solid #d7e0ea;
+        background: #f9fbfd;
+        padding: 16px;
+      }
+
+      .diagram-body {
+        overflow: auto;
+        padding: 18px;
+      }
+
+      .diagram-frame {
+        min-width: 980px;
+        min-height: 540px;
+        display: grid;
+        align-items: center;
+        justify-items: center;
+        border: 1px solid #e6edf5;
+        border-radius: 8px;
+        background: #fff;
+        padding: 18px;
+      }
+
+      .mermaid {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+      }
+
+      .about-story {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
+        gap: 16px;
+        padding: 18px;
+        background: #fff;
+      }
+
+      .about-story article,
+      .about-story aside {
+        border: 1px solid #d7e0ea;
+        border-radius: 8px;
+        background: #fff;
+        padding: 16px;
+      }
+
+      .about-story h3 {
+        margin: 0 0 8px;
+        font-size: 16px;
+      }
+
+      .about-story p,
+      .about-story li {
+        color: #5d6b82;
+        font-size: 14px;
+      }
+
+      .about-story p {
+        margin: 0 0 12px;
+      }
+
+      .about-story ul {
+        margin: 0;
+        padding-left: 18px;
+      }
+
+      .about-story li + li {
+        margin-top: 7px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>Scenario Architecture Diagrams</h1>
+        <p>Replace this template with scenario-specific logical, physical, and runtime views.</p>
+      </div>
+      <nav class="tabs">
+        <button class="active" data-target="logical">Logical</button>
+        <button data-target="physical">Physical</button>
+        <button data-target="runtime">Runtime Sequence</button>
+        <button data-target="code">Code Calling Sequence</button>
+        <button data-target="about">About</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="about" class="diagram-card">
+        <div class="diagram-head"><h2>About This Architecture</h2></div>
+        <div class="about-story">
+          <article>
+            <h3>The Problem It Solves</h3>
+            <p>Describe the production problem in story form. Explain what tends to go wrong without this architecture, who is affected, and why the pattern matters operationally.</p>
+            <p>Then describe how this architecture changes the system behavior. Keep the explanation technical enough to connect to the diagrams: boundaries, control points, state, failure handling, and observability.</p>
+          </article>
+          <aside>
+            <h3>Technical Control Points</h3>
+            <ul>
+              <li><strong>Boundary:</strong> what enters and leaves the system.</li>
+              <li><strong>Policy:</strong> what is allowed, denied, reviewed, or degraded.</li>
+              <li><strong>State:</strong> what must be persisted for correctness and replay.</li>
+              <li><strong>Execution:</strong> which components perform work.</li>
+              <li><strong>Observability:</strong> what must be traced, measured, and audited.</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section id="logical" class="diagram-card active">
+        <div class="diagram-head"><h2>Logical Architecture</h2><a href="logical.md">Source Markdown</a></div>
+        <div class="diagram-body"><div class="diagram-frame"><div class="mermaid">
+flowchart LR
+  Client[Client] --> Gateway[System Boundary] --> Controls[Deterministic Controls] --> Execution[Execution Path] --> Response[Response]
+  Controls --> Governance[Audit and Telemetry]
+  Execution --> Governance
+        </div></div></div>
+      </section>
+
+      <section id="physical" class="diagram-card">
+        <div class="diagram-head"><h2>Physical Architecture</h2><a href="physical.md">Source Markdown</a></div>
+        <div class="diagram-body"><div class="diagram-frame"><div class="mermaid">
+flowchart LR
+  App[Application] --> Service[Service Instances] --> Control[Control Component] --> Worker[Execution Component]
+  Control --> Config[(Config Store)]
+  Worker --> Audit[(Audit Store)]
+  Service --> Observability[Metrics + Traces + Logs]
+        </div></div></div>
+      </section>
+
+      <section id="runtime" class="diagram-card">
+        <div class="diagram-head"><h2>Runtime Sequence</h2><a href="runtime-sequence.md">Source Markdown</a></div>
+        <div class="diagram-body"><div class="diagram-frame"><div class="mermaid">
+sequenceDiagram
+  autonumber
+  participant C as Client
+  participant S as Service
+  participant P as Policy
+  participant E as Executor
+  participant A as Audit
+  C->>S: Submit request
+  S->>P: Evaluate policy
+  alt Denied
+    P-->>S: reason codes
+    S->>A: Write decision
+    S-->>C: denied
+  else Allowed
+    P-->>S: allowed
+    S->>E: Execute workflow
+    E-->>S: result
+    S->>A: Write completed event
+    S-->>C: completed
+  end
+        </div></div></div>
+      </section>
+
+      <section id="code" class="diagram-card">
+        <div class="diagram-head"><h2>Code Calling Sequence</h2><a href="code-calling-sequence.md">Source Markdown</a></div>
+        <div class="diagram-body"><div class="diagram-frame"><div class="mermaid">
+sequenceDiagram
+  autonumber
+  participant UI as UI or Client
+  participant H as HTTP Handler
+  participant Req as Request Schema
+  participant S as Service
+  participant P as Policy
+  participant E as Executor
+  participant A as Audit
+  UI->>H: 01. Submit request
+  H->>Req: 02. Parse and validate payload
+  Req-->>H: 03. Request object
+  H->>S: 04. handle(request, headers)
+  S->>P: 05. evaluate policy
+  P-->>S: 06. policy decision
+  alt Denied
+    S->>A: 07a. write denial audit
+    S-->>H: 08a. denied response
+  else Allowed
+    S->>E: 07b. execute workflow
+    E-->>S: 08b. result
+    S->>A: 09b. write completed audit
+    S-->>H: 10b. completed response
+  end
+  H-->>UI: 11. JSON response
+        </div></div></div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: "strict",
+        theme: "base",
+        themeVariables: {
+          fontFamily: "Inter, ui-sans-serif, system-ui",
+          fontSize: "16px",
+          primaryColor: "#ecfeff",
+          primaryTextColor: "#162033",
+          primaryBorderColor: "#0f766e",
+          lineColor: "#5d6b82",
+          clusterBkg: "#f9fbfd",
+          clusterBorder: "#d7e0ea"
+        }
+      });
+
+      async function renderDiagram(id) {
+        const node = document.querySelector(`#${id} .mermaid`);
+        if (!node || node.dataset.rendered === "true") return;
+        await mermaid.run({ nodes: [node] });
+        node.dataset.rendered = "true";
+      }
+
+      function activateTab(target) {
+        document.querySelectorAll("[data-target]").forEach((item) => item.classList.toggle("active", item.dataset.target === target));
+        document.querySelectorAll(".diagram-card").forEach((card) => card.classList.toggle("active", card.id === target));
+        renderDiagram(target);
+      }
+
+      document.querySelectorAll("[data-target]").forEach((button) => button.addEventListener("click", () => activateTab(button.dataset.target)));
+      renderDiagram("logical");
+    </script>
+  <footer class="author-attribution" style="border-top:1px solid #cbd5e1;color:#475569;font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;margin:48px auto 0;max-width:980px;padding:16px 24px 32px;">
+Author: <a href="https://www.linkedin.com/in/saralabiswal">Sarala Biswal</a> | <a href="https://github.com/saralabiswal">GitHub</a>
+</footer>
+</body>
+</html>

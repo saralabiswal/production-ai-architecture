@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<meta name="author" content="Sarala Biswal">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Governance Moderation Architecture Diagrams</title>
+    <style>
+      :root { --bg:#f5f7fb; --surface:#fff; --surface2:#f9fbfd; --line:#d7e0ea; --text:#162033; --muted:#5d6b82; --teal:#0f766e; --radius:8px; }
+      * { box-sizing:border-box; }
+      body { margin:0; background:var(--bg); color:var(--text); font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height:1.5; }
+      header { background:#fff; border-bottom:1px solid var(--line); }
+      .header-inner, main { max-width:1440px; margin:0 auto; padding:18px 22px; }
+      .header-inner { display:grid; grid-template-columns:1fr auto; gap:18px; align-items:center; }
+      h1,h2,p { margin:0; }
+      h1 { font-size:26px; line-height:1.18; }
+      .subtitle { margin-top:6px; max-width:820px; color:var(--muted); font-size:14px; }
+      .eyebrow { color:var(--teal); font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+      .tabs { display:flex; flex-wrap:wrap; gap:8px; }
+      .tabs button { min-height:36px; border:1px solid var(--line); border-radius:var(--radius); background:#fff; padding:0 12px; color:var(--text); font:inherit; font-size:13px; font-weight:800; cursor:pointer; }
+      .tabs button.active { border-color:var(--teal); background:#ecfeff; color:#115e59; }
+      .summary { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:16px; }
+      .summary div { border:1px solid var(--line); border-radius:var(--radius); background:#fff; padding:12px; }
+      .summary span { display:block; color:var(--muted); font-size:12px; font-weight:800; text-transform:uppercase; }
+      .summary strong { display:block; margin-top:5px; font-size:14px; }
+      .diagram-card { display:none; border:1px solid var(--line); border-radius:var(--radius); background:#fff; overflow:hidden; }
+      .diagram-card.active { display:block; }
+      .diagram-head { display:grid; grid-template-columns:1fr auto; gap:16px; border-bottom:1px solid var(--line); background:var(--surface2); padding:16px; align-items:start; }
+      .diagram-head h2 { font-size:19px; }
+      .diagram-head p { margin-top:5px; max-width:860px; color:var(--muted); font-size:14px; }
+      .diagram-head a { color:var(--teal); font-size:13px; font-weight:800; text-decoration:none; white-space:nowrap; }
+      .diagram-body { overflow:auto; padding:18px; background:#fff; }
+      .diagram-frame { min-width:1040px; min-height:560px; display:grid; align-items:center; justify-items:center; border:1px solid #e6edf5; border-radius:var(--radius); background:#fff; padding:18px; }
+      .diagram-frame.sequence { min-width:1180px; min-height:720px; }
+      .mermaid { width:100%; display:flex; justify-content:center; }
+      .mermaid svg { max-width:100%; height:auto; }
+      .notes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; border-top:1px solid var(--line); background:var(--surface2); padding:14px 16px; }
+      .notes div { border:1px solid var(--line); border-radius:var(--radius); background:#fff; padding:10px; }
+      .notes strong { display:block; margin-bottom:4px; font-size:13px; }
+      .notes span { color:var(--muted); font-size:13px; }
+      .table-wrap { overflow:auto; border-top:1px solid var(--line); background:var(--surface2); padding:14px 16px 16px; }
+      table { width:100%; border-collapse:collapse; background:#fff; font-size:13px; }
+      th,td { border:1px solid var(--line); padding:9px 10px; text-align:left; vertical-align:top; }
+      th { background:#f8fafc; color:var(--muted); font-size:12px; text-transform:uppercase; }
+      code { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; }
+      .about-story { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr); gap:16px; padding:18px; background:#fff; }
+      .about-story article,.about-story aside { border:1px solid var(--line); border-radius:var(--radius); background:#fff; padding:16px; }
+      .about-story h3 { margin:0 0 8px; font-size:16px; }
+      .about-story p,.about-story li { color:var(--muted); font-size:14px; }
+      .about-story p { margin:0 0 12px; }
+      .about-story ul { margin:0; padding-left:18px; }
+      .about-story li + li { margin-top:7px; }
+      @media (max-width:900px) { .header-inner,.summary,.diagram-head,.notes,.about-story { grid-template-columns:1fr; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <div>
+          <div class="eyebrow">Reference Example</div>
+          <h1>Governance Moderation Architecture Diagrams</h1>
+          <p class="subtitle">Policy-driven moderation with classification, action routing, evidence packets, reviewer queues, audit logs, escalation, and appeals.</p>
+        </div>
+        <nav class="tabs" aria-label="Diagram tabs">
+          <button class="active" data-target="logical">Logical</button>
+          <button data-target="physical">Physical</button>
+          <button data-target="runtime">Runtime Sequence</button>
+          <button data-target="code">Code Calling Sequence</button>
+          <button data-target="about">About</button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="summary" aria-label="Diagram summary">
+        <div><span>System</span><strong>Governance moderation</strong></div>
+        <div><span>Actions</span><strong>Allow, block, review, escalate</strong></div>
+        <div><span>Evidence</span><strong>Packetized decisions</strong></div>
+        <div><span>Accountability</span><strong>Audit and appeal</strong></div>
+      </section>
+
+      <section id="about" class="diagram-card">
+        <div class="diagram-head"><div><h2>About This Architecture</h2><p>Story and technical intent behind governance moderation.</p></div></div>
+        <div class="about-story">
+          <article>
+            <h3>The Problem It Solves</h3>
+            <p>Moderation is not just a classifier call. A production system must decide what action to take, explain why, route uncertain or severe cases to humans, preserve evidence, support appeals, and prove later that the decision followed policy. Without that workflow, safety and compliance decisions become inconsistent and hard to audit.</p>
+            <p>This architecture separates classification from governance. The classifier identifies category, severity, and matched terms. Policy converts that classification into an action: allow, block, review, or escalate. Risky actions create evidence packets. Review and escalation items enter queues. Every path writes an audit event, and appeals create a separate review trail.</p>
+            <p>The main lesson is that governance is a workflow. Models may assist classification, but policy, evidence, review operations, audit, and appeal handling make the system production-ready.</p>
+          </article>
+          <aside>
+            <h3>Technical Control Points</h3>
+            <ul>
+              <li><strong>Classifier:</strong> produces category, severity, and matched terms.</li>
+              <li><strong>Policy:</strong> maps classification to allow, block, review, or escalate.</li>
+              <li><strong>Evidence packet:</strong> stores hash, excerpt, classification, and decision.</li>
+              <li><strong>Review queue:</strong> handles pending review, escalations, and appeals.</li>
+              <li><strong>Audit log:</strong> records action, actor, reason codes, and content hash.</li>
+              <li><strong>Appeal flow:</strong> creates a separate review item and audit event.</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section id="logical" class="diagram-card active">
+        <div class="diagram-head"><div><h2>Logical Architecture</h2><p>Moderation responsibilities from content intake through classifier, policy, evidence, action routing, and appeal.</p></div><a href="logical.md">Source Markdown</a></div>
+        <div class="diagram-body"><div class="diagram-frame"><div class="mermaid">
+flowchart LR
+  Content[User Content]
+  subgraph Governance[Moderation Governance Boundary]
+    API[Moderation API]
+    Classifier[Safety Classifier]
+    Policy[Moderation Policy]
+    Evidence[Evidence Packet Builder]
+    Action[Action Router]
+  end
+  subgraph Outcomes[Decision Outcomes]
+    Allow[Allow]
+    Block[Block]
+    Review[Reviewer Queue]
+    Escalate[Escalation Queue]
+    Appeal[Appeal Flow]
+  end
+  subgraph Records[Governance Records]
+    Audit[(Audit Log)]
+    EvidenceStore[(Evidence Store)]
+    ReviewHistory[(Review History)]
+  end
+  Content --> API --> Classifier --> Policy --> Action
+  Policy --> Evidence
+  Evidence --> EvidenceStore
+  Action -->|low severity| Allow
+  Action -->|high severity| Block
+  Action -->|medium severity| Review
+  Action -->|critical severity| Escalate
+  Block --> Appeal
+  Review --> ReviewHistory
+  Escalate --> ReviewHistory
+  Appeal --> ReviewHistory
+  Action --> Audit
+  Appeal --> Audit
+  classDef boundary fill:#ecfeff,stroke:#0f766e,color:#134e4a,stroke-width:1.5px;
+  classDef outcome fill:#eff6ff,stroke:#2563eb,color:#172033,stroke-width:1.5px;
+  classDef record fill:#fff7ed,stroke:#b45309,color:#7c2d12,stroke-width:1.5px;
+  classDef terminal fill:#f8fafc,stroke:#64748b,color:#172033,stroke-width:1.5px;
+  class API,Classifier,Policy,Evidence,Action boundary;
+  class Allow,Block,Review,Escalate,Appeal outcome;
+  class Audit,EvidenceStore,ReviewHistory record;
+  class Content terminal;
+        </div></div></div>
+        <div class="notes"><div><strong>Classifier Is Not Policy</strong><span>The classifier categorizes; policy decides the action.</span></div><div><strong>Evidence Is First Class</strong><span>Risky decisions carry a packet for review and audit.</span></div><div><strong>Appeals Are Separate</strong><span>Appeals create their own review and audit events.</span></div></div>
+      </section>
+
+      <section id="physical" class="diagram-card">
+        <div class="diagram-head"><div><h2>Physical Architecture</h2><p>Deployable view of moderation runtime, reviewer operations, policy versions, evidence, audit, and metrics stores.</p></div><a href="physical.md">Source Markdown</a></div>
+        <div class="diagram-body"><div class="diagram-frame"><div class="mermaid">
+flowchart LR
+  subgraph Clients[Client Layer]
+    App[Community App]
+    Stream[Live Stream Processor]
+    Admin[Reviewer Console]
+  end
+  subgraph Runtime[Moderation Runtime]
+    API[Moderation API]
+    Classifier[Classifier Service]
+    Policy[Policy Engine]
+    Evidence[Evidence Builder]
+    ReviewSvc[Review Service]
+    AppealSvc[Appeal Service]
+  end
+  subgraph Stores[Stateful Stores]
+    PolicyStore[(Policy Versions)]
+    EvidenceStore[(Evidence Packets)]
+    ReviewQueue[(Review Queue)]
+    Audit[(Append-only Audit)]
+    MetricsStore[(Quality Metrics)]
+  end
+  subgraph Ops[Operations]
+    Calibration[Reviewer Calibration]
+    Appeals[Appeal Operations]
+    Dashboards[Safety Dashboards]
+  end
+  App --> API
+  Stream --> API
+  Admin --> ReviewSvc
+  API --> Classifier --> Policy --> Evidence
+  PolicyStore --> Policy
+  Evidence --> EvidenceStore
+  Evidence --> ReviewSvc
+  ReviewSvc --> ReviewQueue
+  AppealSvc --> ReviewQueue
+  API --> Audit
+  ReviewSvc --> Audit
+  AppealSvc --> Audit
+  Audit --> MetricsStore
+  MetricsStore --> Dashboards
+  ReviewQueue --> Calibration
+  ReviewQueue --> Appeals
+  classDef client fill:#f8fafc,stroke:#64748b,color:#172033,stroke-width:1.5px;
+  classDef runtime fill:#ecfeff,stroke:#0f766e,color:#134e4a,stroke-width:1.5px;
+  classDef store fill:#fff7ed,stroke:#b45309,color:#7c2d12,stroke-width:1.5px;
+  classDef ops fill:#f0fdf4,stroke:#15803d,color:#14532d,stroke-width:1.5px;
+  class App,Stream,Admin client;
+  class API,Classifier,Policy,Evidence,ReviewSvc,AppealSvc runtime;
+  class PolicyStore,EvidenceStore,ReviewQueue,Audit,MetricsStore store;
+  class Calibration,Appeals,Dashboards ops;
+        </div></div></div>
+        <div class="notes"><div><strong>Policy Is Versioned</strong><span>Policy changes should be reviewed and auditable.</span></div><div><strong>Review Has Operations</strong><span>Queues need assignment, SLA, calibration, and appeal handling.</span></div><div><strong>Audit Is Durable</strong><span>Moderation actions need append-only evidence.</span></div></div>
+      </section>
+
+      <section id="runtime" class="diagram-card">
+        <div class="diagram-head"><div><h2>Runtime Sequence</h2><p>One moderation request through classification, policy, evidence, review/escalation, audit, and optional appeal.</p></div><a href="runtime-sequence.md">Source Markdown</a></div>
+        <div class="diagram-body"><div class="diagram-frame sequence"><div class="mermaid">
+sequenceDiagram
+  autonumber
+  participant C as Client
+  participant S as Moderation Service
+  participant M as Classifier
+  participant P as Policy
+  participant E as Evidence Builder
+  participant R as Review Queue
+  participant A as Audit
+  C->>S: Submit content
+  S->>M: classify(content)
+  M-->>S: category, severity, matched terms
+  S->>P: decide(classification)
+  P-->>S: action and reason codes
+  alt Allow
+    S->>A: Write allow audit
+    S-->>C: allow
+  else Block
+    S->>E: Build evidence packet
+    S->>A: Write block audit
+    S-->>C: block with evidence reference
+  else Review
+    S->>E: Build evidence packet
+    S->>R: Queue pending review
+    S->>A: Write review audit
+    S-->>C: review
+  else Escalate
+    S->>E: Build evidence packet
+    S->>R: Queue escalated review
+    S->>A: Write escalation audit
+    S-->>C: escalate
+  end
+  opt Appeal
+    C->>S: appeal(content_id, reason)
+    S->>E: Build appeal evidence
+    S->>R: Queue appeal review
+    S->>A: Write appeal audit
+    S-->>C: appeal_pending
+  end
+        </div></div></div>
+        <div class="notes"><div><strong>Allow Is Fast</strong><span>Safe content avoids review work.</span></div><div><strong>Escalation Is Explicit</strong><span>Critical content enters a distinct queue state.</span></div><div><strong>Appeal Adds Evidence</strong><span>The appeal reason becomes part of the review packet.</span></div></div>
+      </section>
+
+      <section id="code" class="diagram-card">
+        <div class="diagram-head"><div><h2>Code Calling Sequence</h2><p>Actual method flow for moderation, evidence creation, review queueing, audit, and appeal.</p></div><a href="code-calling-sequence.md">Source Markdown</a></div>
+        <div class="diagram-body"><div class="diagram-frame sequence"><div class="mermaid">
+sequenceDiagram
+  autonumber
+  participant Test as test_governance_moderation.py
+  participant Req as ModerationRequest
+  participant S as GovernanceModerationService
+  participant C as SafetyClassifier
+  participant P as ModerationPolicy
+  participant Q as ReviewQueue
+  participant A as AuditLog
+  Test->>Req: 01. ModerationRequest(...)
+  Test->>S: 02. moderate(request)
+  S->>C: 03. classify(request.content)
+  C-->>S: 04. Classification
+  S->>P: 05. decide(classification)
+  P-->>S: 06. PolicyDecision
+  alt Review, block, or escalate
+    S->>S: 07a. _evidence(request, classification, decision)
+  end
+  alt Review or escalate
+    S->>Q: 08b. add(evidence, status)
+    Q-->>S: 09b. ReviewItem
+  end
+  S->>A: 10. write(request, decision)
+  A-->>S: 11. AuditEvent
+  S-->>Test: 12. ModerationResult
+  opt Appeal path
+    Test->>S: 13. appeal(request, reason)
+    S->>Q: 14. add(appeal evidence, appeal_pending)
+    Q-->>S: 15. ReviewItem
+    S->>A: 16. write(request, appeal_decision)
+    A-->>S: 17. AuditEvent
+    S-->>Test: 18. AppealResult
+  end
+        </div></div></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Step</th><th>Method</th><th>Purpose</th><th>Input</th><th>Output</th></tr></thead>
+            <tbody>
+              <tr><td><code>02</code></td><td><code>GovernanceModerationService.moderate()</code></td><td>Coordinates classification, policy, evidence, review, and audit.</td><td><code>ModerationRequest</code>.</td><td><code>ModerationResult</code>.</td></tr>
+              <tr><td><code>03</code></td><td><code>SafetyClassifier.classify()</code></td><td>Determines risk category, severity, and matched terms.</td><td>Content text.</td><td><code>Classification</code>.</td></tr>
+              <tr><td><code>05</code></td><td><code>ModerationPolicy.decide()</code></td><td>Maps classification to allow, block, review, or escalate.</td><td><code>Classification</code>.</td><td><code>PolicyDecision</code>.</td></tr>
+              <tr><td><code>07a</code></td><td><code>_evidence()</code></td><td>Creates a packet with hash, excerpt, classification, and decision.</td><td>Request, classification, decision.</td><td><code>EvidencePacket</code>.</td></tr>
+              <tr><td><code>08b</code></td><td><code>ReviewQueue.add()</code></td><td>Queues review or escalation work.</td><td>Evidence and status.</td><td><code>ReviewItem</code>.</td></tr>
+              <tr><td><code>10</code></td><td><code>AuditLog.write()</code></td><td>Records action, reason codes, actor, and content hash.</td><td>Request and decision.</td><td><code>AuditEvent</code>.</td></tr>
+              <tr><td><code>13</code></td><td><code>GovernanceModerationService.appeal()</code></td><td>Creates appeal evidence and review queue entry.</td><td>Original request and appeal reason.</td><td><code>AppealResult</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.initialize({ startOnLoad:false, securityLevel:"strict", theme:"base", flowchart:{ htmlLabels:true, curve:"basis", nodeSpacing:48, rankSpacing:58, padding:18 }, sequence:{ actorMargin:64, diagramMarginX:24, diagramMarginY:20, messageMargin:42, mirrorActors:false }, themeVariables:{ fontFamily:"Inter, ui-sans-serif, system-ui", fontSize:"16px", primaryColor:"#ecfeff", primaryTextColor:"#162033", primaryBorderColor:"#0f766e", lineColor:"#5d6b82", clusterBkg:"#f9fbfd", clusterBorder:"#d7e0ea", actorBkg:"#ecfeff", actorBorder:"#0f766e", actorTextColor:"#162033", sequenceNumberColor:"#162033", signalColor:"#475569", signalTextColor:"#162033", noteBkgColor:"#fffbeb", noteTextColor:"#162033", noteBorderColor:"#b45309" } });
+      async function renderDiagram(id) { const node = document.querySelector(`#${id} .mermaid`); if (!node || node.dataset.rendered === "true") return; try { await mermaid.run({ nodes:[node] }); node.dataset.rendered = "true"; } catch (error) { node.innerHTML = `<pre style="white-space:pre-wrap;color:#b91c1c">${String(error)}</pre>`; } }
+      function activateTab(target) { document.querySelectorAll("[data-target]").forEach((item) => item.classList.toggle("active", item.dataset.target === target)); document.querySelectorAll(".diagram-card").forEach((card) => card.classList.toggle("active", card.id === target)); renderDiagram(target); }
+      document.querySelectorAll("[data-target]").forEach((button) => button.addEventListener("click", () => activateTab(button.dataset.target)));
+      renderDiagram("logical");
+    </script>
+  <footer class="author-attribution" style="border-top:1px solid #cbd5e1;color:#475569;font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;margin:48px auto 0;max-width:980px;padding:16px 24px 32px;">
+Author: <a href="https://www.linkedin.com/in/saralabiswal">Sarala Biswal</a> | <a href="https://github.com/saralabiswal">GitHub</a>
+</footer>
+</body>
+</html>

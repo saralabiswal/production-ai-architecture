@@ -1,0 +1,20 @@
+---
+title: Production AI Architecture Blueprints
+subtitle: Reliable, Governable, and Observable AI Systems
+author:
+  - Sarala Biswal
+lang: en-US
+rights: "Copyright © Sarala Biswal. Documentation and book manuscript content licensed under CC BY 4.0 unless otherwise noted."
+publisher: Sarala Biswal
+description: "A practical guide for engineers and architects designing reliable, secure, observable, and governable production AI systems."
+keywords:
+  - AI architecture
+  - distributed systems
+  - LLMs
+  - RAG
+  - agentic systems
+  - governance
+  - evaluation
+subject: Production AI system architecture
+date: 2026
+---

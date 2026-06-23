@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<meta name="author" content="Sarala Biswal">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Multi-agent Workflow System Architecture Diagrams</title>
+    <style>
+      body { margin:0; background:#f8fafc; color:#0f172a; font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+      header, main { max-width:1180px; margin:0 auto; padding:20px; }
+      header { border-bottom:1px solid #d7e0ea; background:#fff; }
+      h1 { margin:0; font-size:28px; }
+      p { color:#475569; }
+      .tabs { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 18px; }
+      button { min-height:36px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; font:inherit; font-weight:700; cursor:pointer; padding:0 12px; }
+      button.active { border-color:#0f766e; background:#ecfeff; color:#115e59; }
+      section { display:none; border:1px solid #d7e0ea; border-radius:8px; background:#fff; padding:16px; }
+      section.active { display:block; }
+      pre { overflow:auto; }
+      .about-grid { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(260px,.85fr); gap:16px; }
+      .about-grid article,.about-grid aside { border:1px solid #d7e0ea; border-radius:8px; padding:16px; }
+      .about-grid h3 { margin:0 0 8px; font-size:16px; }
+      .about-grid p,.about-grid li { color:#475569; }
+      .about-grid ul { margin:0; padding-left:18px; }
+      .about-grid li + li { margin-top:7px; }
+      @media (max-width:820px) { .about-grid { grid-template-columns:1fr; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Multi-agent Workflow System Architecture Diagrams</h1>
+      <p>Mermaid views for blueprint 7.35 and the runnable multi-agent workflow lab.</p>
+    </header>
+    <main>
+      <div class="tabs">
+        <button class="active" data-tab="logical">Logical</button>
+        <button data-tab="physical">Physical</button>
+        <button data-tab="runtime">Runtime</button>
+        <button data-tab="code">Code</button>
+        <button data-tab="about">About</button>
+      </div>
+      <section id="about">
+        <h2>About This Architecture</h2>
+        <div class="about-grid">
+          <article>
+            <h3>The Problem It Solves</h3>
+            <p>Multi-agent systems divide work across specialized agents, but coordination failures can create duplicated work, missing dependencies, or conflicting conclusions.</p>
+            <p>This architecture gives the orchestrator explicit ownership of planning, dependency scheduling, conflict detection, review, and audit.</p>
+          </article>
+          <aside>
+            <h3>Technical Control Points</h3>
+            <ul>
+              <li><strong>Policy:</strong> unsafe goals are denied before planning.</li>
+              <li><strong>Plan:</strong> tasks and dependencies are explicit.</li>
+              <li><strong>Schedule:</strong> agents run only after dependencies complete.</li>
+              <li><strong>Registry:</strong> every task maps to a known agent role.</li>
+              <li><strong>Reconcile:</strong> inconsistent outputs route to review.</li>
+              <li><strong>Audit:</strong> task count and reason codes are preserved.</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+      <section id="logical" class="active"><h2>Logical View</h2><pre class="mermaid">
+flowchart LR
+  Request[Workflow Request] --> Policy[Request Policy]
+  Policy --> Planner[Task Graph Planner]
+  Planner --> Scheduler[Dependency Scheduler]
+  Scheduler --> Agents[Role-specific Agents]
+  Agents --> Reconcile[Conflict Detection]
+  Reconcile --> Review[Human Review]
+  Reconcile --> Audit[Audit]
+  Review --> Audit
+  Audit --> Response[Workflow Decision]
+      </pre></section>
+      <section id="physical"><h2>Physical View</h2><pre class="mermaid">
+flowchart TB
+  Client[Client] --> API[Workflow API]
+  API --> State[(Workflow State Store)]
+  API --> Planner[Planner Service]
+  Planner --> Queue[(Task Queue)]
+  Queue --> Workers[Agent Workers]
+  Workers --> Tools[Tool Gateway]
+  Workers --> State
+  State --> Reconcile[Conflict Detector]
+  Reconcile --> Review[Review Workflow]
+  Reconcile --> Audit[(Audit Store)]
+  Ops[Metrics and Traces] --> Workers
+      </pre></section>
+      <section id="runtime"><h2>Runtime Sequence</h2><pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant C as Client
+  participant S as Workflow Service
+  participant P as Policy
+  participant L as Planner
+  participant Q as Scheduler
+  participant A as Agents
+  participant R as Review
+  participant U as Audit
+  C->>S: Submit workflow request
+  S->>S: Check idempotency key
+  alt Duplicate request
+    S-->>C: Return saved decision with replayed=true
+  else New request
+    S->>P: Evaluate request policy
+    alt Denied
+      S->>U: Write policy_denied audit
+      S-->>C: policy_denied
+    else Allowed
+      S->>L: Build task graph
+      S->>Q: Execute dependency-ready tasks
+      Q->>A: Run role-specific agents
+      A-->>Q: Agent results
+      Q-->>S: Ordered results
+      S->>P: Evaluate result consistency
+      alt Conflict
+        S->>R: Create review packet
+        S->>U: Write needs_review audit
+        S-->>C: needs_review
+      else Completed
+        S->>U: Write completed audit
+        S-->>C: completed
+      end
+    end
+  end
+      </pre></section>
+      <section id="code"><h2>Code Calling Sequence</h2><pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant Test as test_multi_agent_workflow_system.py
+  participant Req as WorkflowRequest
+  participant Service as MultiAgentWorkflowService
+  participant Policy as WorkflowPolicy
+  participant Planner as MultiAgentPlanner
+  participant Scheduler as AgentScheduler
+  participant Agent as AgentRegistry and Agents
+  participant Review as WorkflowReviewQueue
+  participant Audit as AuditLog
+  Test->>Req: 01. WorkflowRequest(...)
+  Test->>Service: 02. run(request)
+  Service->>Service: 03. check idempotency result
+  Service->>Policy: 04. evaluate_request(request)
+  Service->>Planner: 05. plan(request)
+  Service->>Scheduler: 06. run(request, plan)
+  Scheduler->>Agent: 07. get(role) and run task
+  Agent-->>Scheduler: 08. AgentResult
+  Scheduler-->>Service: 09. status, results, reasons
+  Service->>Policy: 10. evaluate_results(results)
+  opt conflict
+    Service->>Review: 11. enqueue(request, reasons)
+  end
+  Service->>Audit: 12. write(request, status, results, reasons)
+  Service-->>Test: 13. WorkflowDecision
+      </pre></section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.initialize({ startOnLoad: true, securityLevel: "loose" });
+      document.querySelectorAll("button[data-tab]").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll("button[data-tab]").forEach((item) => item.classList.remove("active"));
+          document.querySelectorAll("section").forEach((section) => section.classList.remove("active"));
+          button.classList.add("active");
+          document.getElementById(button.dataset.tab).classList.add("active");
+        });
+      });
+    </script>
+  <footer class="author-attribution" style="border-top:1px solid #cbd5e1;color:#475569;font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;margin:48px auto 0;max-width:980px;padding:16px 24px 32px;">
+Author: <a href="https://www.linkedin.com/in/saralabiswal">Sarala Biswal</a> | <a href="https://github.com/saralabiswal">GitHub</a>
+</footer>
+</body>
+</html>

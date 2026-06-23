@@ -1,0 +1,5 @@
+[project]
+name = "voice-assistant-lab"
+version = "0.1.0"
+description = "Runnable teaching lab for an AI voice assistant architecture."
+requires-python = ">=3.11"

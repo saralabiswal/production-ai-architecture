@@ -1,0 +1,6 @@
+[project]
+name = "personalized-learning-assistant-lab"
+version = "0.1.0"
+description = "Dependency-light personalized learning assistant architecture lab"
+requires-python = ">=3.11"
+dependencies = []

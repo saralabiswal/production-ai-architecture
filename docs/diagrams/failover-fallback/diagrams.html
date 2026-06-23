@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<meta name="author" content="Sarala Biswal">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Failover and Fallback Architecture Diagrams</title>
+    <style>
+      body { margin:0; background:#f8fafc; color:#0f172a; font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+      header, main { max-width:1180px; margin:0 auto; padding:20px; }
+      header { border-bottom:1px solid #d7e0ea; background:#fff; }
+      h1 { margin:0; font-size:28px; }
+      p { color:#475569; }
+      .tabs { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 18px; }
+      button { min-height:36px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; font:inherit; font-weight:700; cursor:pointer; padding:0 12px; }
+      button.active { border-color:#0f766e; background:#ecfeff; color:#115e59; }
+      section { display:none; border:1px solid #d7e0ea; border-radius:8px; background:#fff; padding:16px; }
+      section.active { display:block; }
+      pre { overflow:auto; }
+      .about-grid { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(260px,.85fr); gap:16px; }
+      .about-grid article,.about-grid aside { border:1px solid #d7e0ea; border-radius:8px; padding:16px; }
+      .about-grid h3 { margin:0 0 8px; font-size:16px; }
+      .about-grid p,.about-grid li { color:#475569; }
+      .about-grid ul { margin:0; padding-left:18px; }
+      .about-grid li + li { margin-top:7px; }
+      @media (max-width:820px) { .about-grid { grid-template-columns:1fr; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Failover and Fallback Architecture Diagrams</h1>
+      <p>Mermaid views for blueprint 7.19 and the runnable provider failover lab.</p>
+    </header>
+    <main>
+      <div class="tabs">
+        <button class="active" data-tab="logical">Logical</button>
+        <button data-tab="physical">Physical</button>
+        <button data-tab="runtime">Runtime</button>
+        <button data-tab="code">Code</button>
+        <button data-tab="about">About</button>
+      </div>
+      <section id="about">
+        <h2>About This Architecture</h2>
+        <div class="about-grid">
+          <article>
+            <h3>The Problem It Solves</h3>
+            <p>AI systems depend on providers that can time out, fail, throttle, or become regionally unavailable. Without a planned fallback path, application teams receive random failures.</p>
+            <p>This architecture makes failover an explicit gateway behavior: check health, call primary, degrade only when allowed, try fallback, and expose the outcome.</p>
+          </article>
+          <aside>
+            <h3>Technical Control Points</h3>
+            <ul>
+              <li><strong>Routes:</strong> primary and fallback are configured.</li>
+              <li><strong>Health:</strong> unhealthy providers are skipped.</li>
+              <li><strong>Circuit:</strong> repeated failures stop repeated calls.</li>
+              <li><strong>Policy:</strong> degradation must be allowed.</li>
+              <li><strong>Attempts:</strong> every provider attempt is recorded.</li>
+              <li><strong>Status:</strong> callers see completed, degraded, or failed.</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+      <section id="logical" class="active"><h2>Logical View</h2><pre class="mermaid">
+flowchart LR
+  Request[Model Request] --> Service[Failover Service]
+  Service --> Route[Primary Route]
+  Route --> Health[Provider Health]
+  Health --> Primary[Primary Provider Call]
+  Primary --> FallbackPolicy[Degradation Policy]
+  FallbackPolicy --> Fallback[Fallback Route]
+  Fallback --> Audit[Audit]
+  Audit --> Response[Completed or Degraded Response]
+      </pre></section>
+      <section id="physical"><h2>Physical View</h2><pre class="mermaid">
+flowchart TB
+  Client[Application] --> Gateway[AI Gateway]
+  Gateway --> Routes[Route Table]
+  Gateway --> Health[Provider Health Service]
+  Gateway --> Circuit[(Circuit State)]
+  Gateway --> Primary[Primary Provider]
+  Gateway --> Fallback[Fallback Provider]
+  Gateway --> Audit[(Audit Store)]
+  Gateway --> Metrics[Provider Metrics]
+  Ops[Operations] --> Health
+  Ops --> Routes
+      </pre></section>
+      <section id="runtime"><h2>Runtime Sequence</h2><pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant C as Client
+  participant S as Failover Service
+  participant R as Route Table
+  participant H as Health
+  participant P as Primary Provider
+  participant F as Fallback Provider
+  participant A as Audit
+  C->>S: Submit model request
+  S->>S: Check idempotency key
+  S->>R: Resolve primary route
+  S->>H: Can call primary?
+  alt Primary unavailable
+    S->>R: Resolve fallback route
+    S->>F: Call fallback
+    S->>A: Write degraded audit
+    S-->>C: degraded
+  else Primary available
+    S->>P: Call primary
+    alt Primary succeeds
+      S->>A: Write completed audit
+      S-->>C: completed
+    else Primary fails
+      S->>H: Record failure
+      S->>R: Resolve fallback route
+      S->>F: Call fallback
+      S->>A: Write degraded or failed audit
+      S-->>C: degraded/provider_failed
+    end
+  end
+      </pre></section>
+      <section id="code"><h2>Code Calling Sequence</h2><pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant Test as test_failover_fallback.py
+  participant Req as FailoverRequest
+  participant Service as FailoverFallbackService
+  participant Routes as RouteTable
+  participant Health as ProviderHealth
+  participant Provider as DeterministicProvider
+  participant Audit as AuditLog
+  Test->>Req: 01. FailoverRequest(...)
+  Test->>Service: 02. handle(request)
+  Service->>Service: 03. check idempotency cache
+  Service->>Routes: 04. get(route_id)
+  Service->>Health: 05. can_call(provider_id)
+  Service->>Provider: 06. generate(request, route)
+  opt primary failed and degraded allowed
+    Service->>Routes: 07. fallback_for(route)
+    Service->>Health: 08. can_call(fallback_provider)
+    Service->>Provider: 09. generate(request, fallback)
+  end
+  Service->>Audit: 10. write(...)
+  Service-->>Test: 11. FailoverResponse
+      </pre></section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.initialize({ startOnLoad: true, securityLevel: "loose" });
+      document.querySelectorAll("button[data-tab]").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll("button[data-tab]").forEach((item) => item.classList.remove("active"));
+          document.querySelectorAll("section").forEach((section) => section.classList.remove("active"));
+          button.classList.add("active");
+          document.getElementById(button.dataset.tab).classList.add("active");
+        });
+      });
+    </script>
+  <footer class="author-attribution" style="border-top:1px solid #cbd5e1;color:#475569;font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;margin:48px auto 0;max-width:980px;padding:16px 24px 32px;">
+Author: <a href="https://www.linkedin.com/in/saralabiswal">Sarala Biswal</a> | <a href="https://github.com/saralabiswal">GitHub</a>
+</footer>
+</body>
+</html>

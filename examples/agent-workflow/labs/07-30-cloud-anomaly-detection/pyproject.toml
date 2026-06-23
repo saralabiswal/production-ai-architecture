@@ -1,0 +1,5 @@
+[project]
+name = "cloud-anomaly-detection-lab"
+version = "0.1.0"
+requires-python = ">=3.11"
+description = "Runnable teaching lab for cloud infrastructure anomaly detection."

@@ -1,0 +1,6 @@
+[project]
+name = "legal-document-review-lab"
+version = "0.1.0"
+description = "Dependency-light legal document review architecture lab"
+requires-python = ">=3.11"
+dependencies = []

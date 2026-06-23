@@ -1,0 +1,6 @@
+[project]
+name = "real-time-recommendation-lab"
+version = "0.1.0"
+description = "Dependency-light real-time AI recommendation architecture lab"
+requires-python = ">=3.11"
+dependencies = []

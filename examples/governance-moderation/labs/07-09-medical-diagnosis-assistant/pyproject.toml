@@ -1,0 +1,6 @@
+[project]
+name = "medical-diagnosis-assistant-lab"
+version = "0.1.0"
+description = "Dependency-light medical diagnosis assistant governance architecture lab"
+requires-python = ">=3.11"
+dependencies = []

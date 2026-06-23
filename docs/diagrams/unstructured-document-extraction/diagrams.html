@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<meta name="author" content="Sarala Biswal">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Unstructured Document Extraction Architecture Diagrams</title>
+    <style>
+      body { margin:0; background:#f8fafc; color:#0f172a; font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+      header, main { max-width:1180px; margin:0 auto; padding:20px; }
+      header { border-bottom:1px solid #d7e0ea; background:#fff; }
+      h1 { margin:0; font-size:28px; }
+      p { color:#475569; }
+      .tabs { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 18px; }
+      button { min-height:36px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; font:inherit; font-weight:700; cursor:pointer; padding:0 12px; }
+      button.active { border-color:#0f766e; background:#ecfeff; color:#115e59; }
+      section { display:none; border:1px solid #d7e0ea; border-radius:8px; background:#fff; padding:16px; }
+      section.active { display:block; }
+      pre { overflow:auto; }
+      .about-grid { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(260px,.85fr); gap:16px; }
+      .about-grid article,.about-grid aside { border:1px solid #d7e0ea; border-radius:8px; padding:16px; }
+      .about-grid h3 { margin:0 0 8px; font-size:16px; }
+      .about-grid p,.about-grid li { color:#475569; }
+      .about-grid ul { margin:0; padding-left:18px; }
+      .about-grid li + li { margin-top:7px; }
+      @media (max-width:820px) { .about-grid { grid-template-columns:1fr; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Unstructured Document Extraction Architecture Diagrams</h1>
+      <p>Mermaid views for blueprint 7.11 and the runnable extraction lab.</p>
+    </header>
+    <main>
+      <div class="tabs">
+        <button class="active" data-tab="logical">Logical</button>
+        <button data-tab="physical">Physical</button>
+        <button data-tab="runtime">Runtime</button>
+        <button data-tab="code">Code</button>
+        <button data-tab="about">About</button>
+      </div>
+      <section id="about">
+        <h2>About This Architecture</h2>
+        <div class="about-grid">
+          <article>
+            <h3>The Problem It Solves</h3>
+            <p>Unstructured document extraction turns invoices, contracts, receipts, scans, and forms into trusted structured records. The hard part is not only extracting text; it is enforcing access, parsing layout, choosing the right schema, validating confidence, routing exceptions to review, and auditing the result.</p>
+            <p>This architecture keeps parsing, extraction, validation, and review as separate boundaries so the system can evolve from deterministic rules to real document AI providers.</p>
+          </article>
+          <aside>
+            <h3>Technical Control Points</h3>
+            <ul>
+              <li><strong>Policy:</strong> schema and document access are checked before parsing.</li>
+              <li><strong>Parsing:</strong> raw text and Optical Character Recognition feed one normalized contract.</li>
+              <li><strong>Classification:</strong> document type is checked before trusting fields.</li>
+              <li><strong>Validation:</strong> required fields and confidence decide auto-accept vs review.</li>
+              <li><strong>Review:</strong> incomplete or uncertain extraction creates a packet.</li>
+              <li><strong>Audit:</strong> terminal status, field names, and reason codes are recorded.</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+      <section id="logical" class="active">
+        <h2>Logical View</h2>
+        <pre class="mermaid">
+flowchart LR
+  Request[Extraction Request] --> Service[Extraction Service]
+  Service --> Idem[Idempotency Check]
+  Idem --> Policy[Access and Schema Policy]
+  Policy --> Parser[Parser and OCR Boundary]
+  Parser --> Classifier[Document Type Classifier]
+  Classifier --> Extractor[Schema Field Extractor]
+  Extractor --> Validator[Schema and Confidence Validator]
+  Validator --> Review[Human Review Queue]
+  Validator --> Audit[Audit]
+  Review --> Audit
+  Audit --> Response[Stable Extraction Response]
+        </pre>
+      </section>
+      <section id="physical">
+        <h2>Physical View</h2>
+        <pre class="mermaid">
+flowchart TB
+  Source[Enterprise Sources] --> Ingest[Ingestion Service]
+  Ingest --> Storage[(Document Storage)]
+  Storage --> API[Extraction API]
+  API --> Service[Extraction Orchestrator]
+  Service --> Permission[Permission Service]
+  Service --> Parser[Parser OCR Layout Service]
+  Service --> Classifier[Document Classifier]
+  Service --> Model[Schema Extraction Model]
+  Service --> Validator[Validation Engine]
+  Service --> Review[Human Review Queue]
+  Service --> Records[(Structured Record Store)]
+  Service --> Audit[(Audit Store)]
+  Service --> Metrics[Metrics and Traces]
+        </pre>
+      </section>
+      <section id="runtime">
+        <h2>Runtime Sequence</h2>
+        <pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant C as Client
+  participant S as Extraction Service
+  participant P as Policy
+  participant R as Parser OCR
+  participant T as Type Classifier
+  participant E as Field Extractor
+  participant V as Validator
+  participant Q as Review Queue
+  participant A as Audit
+  C->>S: Submit extraction request
+  S->>S: Check idempotency key
+  S->>P: Validate schema and access
+  alt Policy denied
+    S->>A: Write policy_denied audit
+    S-->>C: policy_denied
+  else Allowed
+    S->>R: Parse text or OCR
+    S->>T: Detect document type
+    S->>E: Extract schema fields
+    S->>V: Validate required fields and confidence
+    alt Needs review
+      S->>Q: Create review packet
+      S->>A: Write needs_review audit
+      S-->>C: needs_review
+    else Valid
+      S->>A: Write extracted audit
+      S-->>C: extracted fields
+    end
+  end
+        </pre>
+      </section>
+      <section id="code">
+        <h2>Code Calling Sequence</h2>
+        <pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant Test as test_unstructured_document_extraction.py
+  participant Doc as SourceDocument
+  participant Req as ExtractionRequest
+  participant Service as UnstructuredDocumentExtractionService
+  participant Policy as policy.py
+  participant Parser as DocumentParser
+  participant Classifier as DocumentTypeClassifier
+  participant Extractor as SchemaFieldExtractor
+  participant Validator as validation.py
+  participant Review as ExtractionReviewQueue
+  participant Audit as AuditLog
+  Test->>Doc: 01. SourceDocument(...)
+  Test->>Req: 02. ExtractionRequest(...)
+  Test->>Service: 03. extract(request)
+  Service->>Policy: 04. evaluate_request(request)
+  Service->>Parser: 05. parse(document)
+  Service->>Classifier: 06. classify(parsed)
+  Service->>Extractor: 07. extract(parsed, target_schema)
+  Service->>Validator: 08. validate_extraction(...)
+  opt needs review
+    Service->>Review: 09. add(...)
+  end
+  Service->>Audit: 10. write(...)
+  Service-->>Test: 11. ExtractionResult
+        </pre>
+      </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.initialize({ startOnLoad: true, securityLevel: "loose" });
+      document.querySelectorAll("button[data-tab]").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll("button[data-tab]").forEach((item) => item.classList.remove("active"));
+          document.querySelectorAll("section").forEach((section) => section.classList.remove("active"));
+          button.classList.add("active");
+          document.getElementById(button.dataset.tab).classList.add("active");
+        });
+      });
+    </script>
+  <footer class="author-attribution" style="border-top:1px solid #cbd5e1;color:#475569;font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;margin:48px auto 0;max-width:980px;padding:16px 24px 32px;">
+Author: <a href="https://www.linkedin.com/in/saralabiswal">Sarala Biswal</a> | <a href="https://github.com/saralabiswal">GitHub</a>
+</footer>
+</body>
+</html>

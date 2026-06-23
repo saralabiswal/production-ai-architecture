@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<meta name="author" content="Sarala Biswal">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Code Generation and Review Architecture Diagrams</title>
+    <style>
+      body {
+        margin: 0;
+        background: #f8fafc;
+        color: #0f172a;
+        font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      header,
+      main {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      header {
+        border-bottom: 1px solid #d7e0ea;
+        background: #ffffff;
+      }
+      h1 {
+        margin: 0;
+        font-size: 28px;
+      }
+      p {
+        color: #475569;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 12px 0 18px;
+      }
+      button {
+        min-height: 36px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        background: #ffffff;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+        padding: 0 12px;
+      }
+      button.active {
+        border-color: #0f766e;
+        background: #ecfeff;
+        color: #115e59;
+      }
+      section {
+        display: none;
+        border: 1px solid #d7e0ea;
+        border-radius: 8px;
+        background: #ffffff;
+        padding: 16px;
+      }
+      section.active {
+        display: block;
+      }
+      pre {
+        overflow: auto;
+      }
+      .about-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
+        gap: 16px;
+      }
+      .about-grid article,
+      .about-grid aside {
+        border: 1px solid #d7e0ea;
+        border-radius: 8px;
+        padding: 16px;
+      }
+      .about-grid h3 {
+        margin: 0 0 8px;
+        font-size: 16px;
+      }
+      .about-grid p,
+      .about-grid li {
+        color: #475569;
+      }
+      .about-grid ul {
+        margin: 0;
+        padding-left: 18px;
+      }
+      .about-grid li + li {
+        margin-top: 7px;
+      }
+      @media (max-width: 820px) {
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Code Generation and Review Architecture Diagrams</h1>
+      <p>Mermaid views for blueprint 7.4 and the runnable Code Generation and Review lab.</p>
+    </header>
+    <main>
+      <div class="tabs">
+        <button class="active" data-tab="logical">Logical</button>
+        <button data-tab="physical">Physical</button>
+        <button data-tab="runtime">Runtime</button>
+        <button data-tab="code">Code</button>
+        <button data-tab="about">About</button>
+      </div>
+
+      <section id="about">
+        <h2>About This Architecture</h2>
+        <div class="about-grid">
+          <article>
+            <h3>The Problem It Solves</h3>
+            <p>Generated code can be helpful, but it can also introduce insecure patterns, missing tests, large diffs, dependency risks, or changes to sensitive paths. A production system cannot treat generated code as trusted just because it compiles or sounds plausible.</p>
+            <p>This architecture separates generation from approval. The system loads bounded repository context, generates inspectable changes, runs static review, applies deterministic policy, routes warnings to human review, runs tests, and merges only after all gates pass.</p>
+            <p>The learning point is that code generation should look like a controlled review pipeline. The generator proposes; policy, review, tests, owners, and repository protections decide whether the code can land.</p>
+          </article>
+          <aside>
+            <h3>Technical Control Points</h3>
+            <ul>
+              <li><strong>Idempotency:</strong> retries do not create duplicate merges.</li>
+              <li><strong>Request policy:</strong> forbidden paths stop before repository context.</li>
+              <li><strong>Static review:</strong> unsafe generated code is blocked before tests.</li>
+              <li><strong>Human review:</strong> warnings such as missing tests pause automation.</li>
+              <li><strong>Tests:</strong> generated code must pass checks before merge.</li>
+              <li><strong>Audit:</strong> terminal decisions record changed files and reason codes.</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section id="logical" class="active">
+        <h2>Logical View</h2>
+        <pre class="mermaid">
+flowchart LR
+  User[Engineer or Ticket] --> API[Code Generation API]
+  API --> Idem[Idempotency Check]
+  Idem --> RequestPolicy[Request Policy]
+  RequestPolicy --> Context[Repository Context]
+  Context --> Generator[Code Generator]
+  Generator --> Changes[Inspectable Changes]
+  Changes --> StaticReview[Static Review]
+  StaticReview --> ReviewPolicy[Review Policy]
+  ReviewPolicy -->|blocker| Denied[Policy Denied]
+  ReviewPolicy -->|warning| HumanReview[Needs Review]
+  ReviewPolicy -->|clean| ReviewReady[Review Ready]
+  ReviewReady --> Tests[Tests]
+  Tests -->|fail| Failed[Tests Failed]
+  Tests -->|pass| Merge[Merge]
+  Denied --> Audit[Audit]
+  HumanReview --> Audit
+  Failed --> Audit
+  Merge --> Audit
+        </pre>
+      </section>
+
+      <section id="physical">
+        <h2>Physical View</h2>
+        <pre class="mermaid">
+flowchart TB
+  subgraph Clients[Client Layer]
+    IDE[IDE Extension]
+    Issue[Issue Tracker]
+    CLI[Developer CLI]
+  end
+  subgraph Runtime[Generation Runtime]
+    API[Code Generation API]
+    Service[CodeGenerationReviewService]
+    Generator[Model or Deterministic Generator]
+    Policy[Request and Review Policy]
+  end
+  subgraph Repo[Repository Layer]
+    Source[Source Repository]
+    PR[Pull Request Service]
+    Owners[Code Owners]
+  end
+  subgraph Review[Review and Validation]
+    Static[Static Analysis]
+    Secret[Secret Scanner]
+    Tests[CI Test Runner]
+  end
+  subgraph Governance[Governance]
+    Audit[(Audit Store)]
+    Metrics[Metrics and Traces]
+  end
+  IDE --> API
+  Issue --> API
+  CLI --> API
+  API --> Service
+  Service --> Source
+  Service --> Generator
+  Service --> Policy
+  Service --> Static
+  Static --> Secret
+  Service --> Tests
+  Policy --> Owners
+  Service --> PR
+  Service --> Audit
+  Service --> Metrics
+        </pre>
+      </section>
+
+      <section id="runtime">
+        <h2>Runtime Sequence</h2>
+        <pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant U as User
+  participant S as Review Service
+  participant I as Idempotency Store
+  participant P as Policy
+  participant R as Repository
+  participant G as Generator
+  participant V as Static Reviewer
+  participant T as Test Runner
+  participant A as Audit
+  U->>S: Submit code-generation request
+  S->>I: Check idempotency key
+  alt Existing result
+    I-->>S: Stored result
+    S-->>U: Replayed result
+  else New request
+    S->>P: Evaluate request policy
+    alt Request denied
+      S->>A: Write policy_denied
+      S-->>U: policy_denied
+    else Request allowed
+      S->>R: Load target file snapshots
+      S->>G: Generate inspectable changes
+      S->>V: Review generated changes
+      S->>P: Evaluate findings
+      alt Blocker
+        S->>A: Write policy_denied
+        S-->>U: policy_denied
+      else Human review required
+        S->>A: Write needs_review
+        S-->>U: needs_review
+      else Clean and auto merge
+        S->>T: Run tests
+        alt Tests fail
+          S->>A: Write tests_failed
+          S-->>U: tests_failed
+        else Tests pass
+          S->>R: Merge changes
+          S->>A: Write merged
+          S-->>U: merged
+        end
+      end
+    end
+  end
+        </pre>
+      </section>
+
+      <section id="code">
+        <h2>Code Calling Sequence</h2>
+        <pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant Test as test_code_generation_review.py
+  participant Req as CodeGenerationRequest
+  participant S as CodeGenerationReviewService
+  participant Policy as policy.py
+  participant Repo as InMemoryCodeRepository
+  participant Gen as DeterministicCodeGenerator
+  participant Review as StaticCodeReviewer
+  participant Runner as DeterministicTestRunner
+  participant Audit as AuditLog
+  Test->>Req: 01. CodeGenerationRequest(...)
+  Test->>S: 02. run(request)
+  S->>Policy: 03. evaluate_request(request)
+  S->>Repo: 04. snapshot(target_files)
+  S->>Gen: 05. generate(request, snapshots)
+  S->>Review: 06. review(changes)
+  S->>Policy: 07. evaluate_review(changes, findings)
+  alt Blocker finding
+    S->>S: 08a. build policy_denied result
+  else Review warning
+    S->>S: 08b. build needs_review result
+  else Clean but auto_merge false
+    S->>S: 09c. build review_ready result
+  else Clean and auto_merge true
+    S->>Runner: 10d. run(changes)
+    alt Tests fail
+      S->>S: 11e. build tests_failed result
+    else Tests pass
+      S->>Repo: 12f. merge(changes)
+      S->>S: 13f. build merged result
+    end
+  end
+  S->>Audit: 14. write(AuditEvent)
+  S-->>Test: 15. CodeGenerationResult
+        </pre>
+      </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.initialize({ startOnLoad: true, securityLevel: "loose" });
+      document.querySelectorAll("button[data-tab]").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll("button[data-tab]").forEach((item) => item.classList.remove("active"));
+          document.querySelectorAll("section").forEach((section) => section.classList.remove("active"));
+          button.classList.add("active");
+          document.getElementById(button.dataset.tab).classList.add("active");
+        });
+      });
+    </script>
+  <footer class="author-attribution" style="border-top:1px solid #cbd5e1;color:#475569;font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;margin:48px auto 0;max-width:980px;padding:16px 24px 32px;">
+Author: <a href="https://www.linkedin.com/in/saralabiswal">Sarala Biswal</a> | <a href="https://github.com/saralabiswal">GitHub</a>
+</footer>
+</body>
+</html>

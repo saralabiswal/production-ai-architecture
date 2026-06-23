@@ -1,0 +1,5 @@
+[project]
+name = "graceful-degradation-lab"
+version = "0.1.0"
+requires-python = ">=3.11"
+description = "Runnable teaching lab for graceful degradation when a model is unavailable."

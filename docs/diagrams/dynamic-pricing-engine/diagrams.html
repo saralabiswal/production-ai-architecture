@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<meta name="author" content="Sarala Biswal">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dynamic Pricing Engine Architecture Diagrams</title>
+    <style>
+      body { margin:0; background:#f8fafc; color:#0f172a; font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+      header, main { max-width:1180px; margin:0 auto; padding:20px; }
+      header { border-bottom:1px solid #d7e0ea; background:#fff; }
+      h1 { margin:0; font-size:28px; }
+      p { color:#475569; }
+      .tabs { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 18px; }
+      button { min-height:36px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; font:inherit; font-weight:700; cursor:pointer; padding:0 12px; }
+      button.active { border-color:#0f766e; background:#ecfeff; color:#115e59; }
+      section { display:none; border:1px solid #d7e0ea; border-radius:8px; background:#fff; padding:16px; }
+      section.active { display:block; }
+      pre { overflow:auto; }
+      .about-grid { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(260px,.85fr); gap:16px; }
+      .about-grid article,.about-grid aside { border:1px solid #d7e0ea; border-radius:8px; padding:16px; }
+      .about-grid h3 { margin:0 0 8px; font-size:16px; }
+      .about-grid p,.about-grid li { color:#475569; }
+      .about-grid ul { margin:0; padding-left:18px; }
+      .about-grid li + li { margin-top:7px; }
+      @media (max-width:820px) { .about-grid { grid-template-columns:1fr; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Dynamic Pricing Engine Architecture Diagrams</h1>
+      <p>Mermaid views for blueprint 7.32 and the runnable dynamic pricing lab.</p>
+    </header>
+    <main>
+      <div class="tabs">
+        <button class="active" data-tab="logical">Logical</button>
+        <button data-tab="physical">Physical</button>
+        <button data-tab="runtime">Runtime</button>
+        <button data-tab="code">Code</button>
+        <button data-tab="about">About</button>
+      </div>
+      <section id="about">
+        <h2>About This Architecture</h2>
+        <div class="about-grid">
+          <article>
+            <h3>The Problem It Solves</h3>
+            <p>A dynamic pricing engine changes prices based on demand, inventory, and market signals. That power creates risk when price movement affects customers unfairly or violates business constraints.</p>
+            <p>This architecture separates recommendation from approval. The model proposes a price, while guardrails decide whether the change is approved, denied, capped, or sent to review.</p>
+          </article>
+          <aside>
+            <h3>Technical Control Points</h3>
+            <ul>
+              <li><strong>Recommend:</strong> demand, inventory, and competitor signals produce a raw price.</li>
+              <li><strong>Margin:</strong> minimum margin blocks loss-making prices.</li>
+              <li><strong>Fairness:</strong> protected-segment increases route to review.</li>
+              <li><strong>Caps:</strong> large changes are capped and reviewed.</li>
+              <li><strong>Audit:</strong> reason codes explain every terminal decision.</li>
+              <li><strong>Replay:</strong> idempotency prevents duplicate review and audit records.</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+      <section id="logical" class="active"><h2>Logical View</h2><pre class="mermaid">
+flowchart LR
+  Request[Pricing Request] --> Service[Dynamic Pricing Service]
+  Service --> Recommender[Price Recommender]
+  Recommender --> Guardrails[Margin and Fairness Guardrails]
+  Guardrails --> Review[Human Review]
+  Guardrails --> Audit[Audit]
+  Review --> Audit
+  Audit --> Response[Pricing Decision]
+      </pre></section>
+      <section id="physical"><h2>Physical View</h2><pre class="mermaid">
+flowchart TB
+  Merchant[Pricing Admin or Product System] --> API[Pricing API]
+  API --> Service[Dynamic Pricing Service]
+  Service --> Features[(Feature Store)]
+  Service --> Model[Pricing Model or Optimizer]
+  Service --> Policy[Policy Engine]
+  Service --> Review[Review Workflow]
+  Service --> Catalog[(Price Catalog)]
+  Service --> Audit[(Audit Store)]
+  Reviewer[Reviewer] --> Review
+  Monitoring[Metrics and Alerts] --> Service
+      </pre></section>
+      <section id="runtime"><h2>Runtime Sequence</h2><pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant C as Client
+  participant S as Pricing Service
+  participant M as Recommender
+  participant G as Guardrails
+  participant R as Review
+  participant A as Audit
+  C->>S: Submit pricing request
+  S->>S: Check idempotency key
+  alt Duplicate request
+    S-->>C: Return saved decision with replayed=true
+  else New request
+    S->>M: Recommend price
+    M-->>S: Price recommendation and reasons
+    S->>G: Evaluate margin, fairness, and change size
+    alt Policy denied
+      S->>A: Write policy_denied event
+      S-->>C: policy_denied
+    else Needs review
+      S->>R: Create review packet
+      S->>A: Write needs_review event
+      S-->>C: needs_review
+    else Approved
+      S->>A: Write approved event
+      S-->>C: approved
+    end
+  end
+      </pre></section>
+      <section id="code"><h2>Code Calling Sequence</h2><pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant Test as test_dynamic_pricing_engine.py
+  participant Req as PricingRequest
+  participant Service as DynamicPricingService
+  participant Rec as PricingRecommender
+  participant Guard as PricingGuardrails
+  participant Review as PricingReviewQueue
+  participant Audit as AuditLog
+  Test->>Req: 01. PricingRequest(...)
+  Test->>Service: 02. price(request)
+  Service->>Service: 03. check idempotency result
+  Service->>Rec: 04. recommend(request)
+  Rec-->>Service: 05. PriceRecommendation
+  Service->>Guard: 06. evaluate(request, recommendation)
+  Guard-->>Service: 07. status, approved_price, reasons
+  opt status == needs_review
+    Service->>Review: 08. enqueue(request, reasons)
+  end
+  Service->>Audit: 09. write(request, status, reasons)
+  Service-->>Test: 10. PricingDecision
+      </pre></section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.initialize({ startOnLoad: true, securityLevel: "loose" });
+      document.querySelectorAll("button[data-tab]").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll("button[data-tab]").forEach((item) => item.classList.remove("active"));
+          document.querySelectorAll("section").forEach((section) => section.classList.remove("active"));
+          button.classList.add("active");
+          document.getElementById(button.dataset.tab).classList.add("active");
+        });
+      });
+    </script>
+  <footer class="author-attribution" style="border-top:1px solid #cbd5e1;color:#475569;font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;margin:48px auto 0;max-width:980px;padding:16px 24px 32px;">
+Author: <a href="https://www.linkedin.com/in/saralabiswal">Sarala Biswal</a> | <a href="https://github.com/saralabiswal">GitHub</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,6 @@
+[project]
+name = "code-generation-review-lab"
+version = "0.1.0"
+description = "Dependency-light code generation and review architecture lab"
+requires-python = ">=3.11"
+dependencies = []

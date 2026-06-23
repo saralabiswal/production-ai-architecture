@@ -1,0 +1,6 @@
+[project]
+name = "enterprise-rag-example"
+version = "0.1.0"
+description = "Dependency-light enterprise RAG reference implementation"
+requires-python = ">=3.11"
+dependencies = []

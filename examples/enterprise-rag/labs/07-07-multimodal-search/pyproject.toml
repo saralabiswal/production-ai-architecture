@@ -1,0 +1,6 @@
+[project]
+name = "multimodal-search-lab"
+version = "0.1.0"
+description = "Dependency-light multi-modal search architecture lab"
+requires-python = ">=3.11"
+dependencies = []

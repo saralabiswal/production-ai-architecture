@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<meta name="author" content="Sarala Biswal">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Enterprise RAG Architecture Diagrams</title>
+    <style>
+      :root { --bg:#f5f7fb; --surface:#fff; --surface2:#f9fbfd; --line:#d7e0ea; --text:#162033; --muted:#5d6b82; --teal:#0f766e; --radius:8px; }
+      * { box-sizing:border-box; }
+      body { margin:0; background:var(--bg); color:var(--text); font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height:1.5; }
+      header { background:var(--surface); border-bottom:1px solid var(--line); }
+      .header-inner, main { max-width:1440px; margin:0 auto; padding:18px 22px; }
+      .header-inner { display:grid; grid-template-columns:1fr auto; gap:18px; align-items:center; }
+      h1,h2,p { margin:0; }
+      h1 { font-size:26px; line-height:1.18; }
+      .subtitle { margin-top:6px; max-width:820px; color:var(--muted); font-size:14px; }
+      .eyebrow { color:var(--teal); font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+      .tabs { display:flex; flex-wrap:wrap; gap:8px; }
+      .tabs button { min-height:36px; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); padding:0 12px; color:var(--text); font:inherit; font-size:13px; font-weight:800; cursor:pointer; }
+      .tabs button.active { border-color:var(--teal); background:#ecfeff; color:#115e59; }
+      .summary { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:16px; }
+      .summary div { border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); padding:12px; }
+      .summary span { display:block; color:var(--muted); font-size:12px; font-weight:800; text-transform:uppercase; }
+      .summary strong { display:block; margin-top:5px; font-size:14px; }
+      .diagram-card { display:none; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); overflow:hidden; }
+      .diagram-card.active { display:block; }
+      .diagram-head { display:grid; grid-template-columns:1fr auto; gap:16px; border-bottom:1px solid var(--line); background:var(--surface2); padding:16px; align-items:start; }
+      .diagram-head h2 { font-size:19px; }
+      .diagram-head p { margin-top:5px; max-width:860px; color:var(--muted); font-size:14px; }
+      .diagram-head a { color:var(--teal); font-size:13px; font-weight:800; text-decoration:none; white-space:nowrap; }
+      .diagram-body { overflow:auto; padding:18px; background:#fff; }
+      .diagram-frame { min-width:1040px; min-height:560px; display:grid; align-items:center; justify-items:center; border:1px solid #e6edf5; border-radius:var(--radius); background:#fff; padding:18px; }
+      .diagram-frame.sequence { min-width:1180px; min-height:680px; }
+      .mermaid { width:100%; display:flex; justify-content:center; }
+      .mermaid svg { max-width:100%; height:auto; }
+      .notes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; border-top:1px solid var(--line); background:var(--surface2); padding:14px 16px; }
+      .notes div { border:1px solid var(--line); border-radius:var(--radius); background:#fff; padding:10px; }
+      .notes strong { display:block; margin-bottom:4px; font-size:13px; }
+      .notes span { color:var(--muted); font-size:13px; }
+      .table-wrap { overflow:auto; border-top:1px solid var(--line); background:var(--surface2); padding:14px 16px 16px; }
+      table { width:100%; border-collapse:collapse; background:#fff; font-size:13px; }
+      th,td { border:1px solid var(--line); padding:9px 10px; text-align:left; vertical-align:top; }
+      th { background:#f8fafc; color:var(--muted); font-size:12px; text-transform:uppercase; }
+      code { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; }
+      .about-story { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr); gap:16px; padding:18px; background:#fff; }
+      .about-story article,.about-story aside { border:1px solid var(--line); border-radius:var(--radius); background:#fff; padding:16px; }
+      .about-story h3 { margin:0 0 8px; font-size:16px; }
+      .about-story p,.about-story li { color:var(--muted); font-size:14px; }
+      .about-story p { margin:0 0 12px; }
+      .about-story ul { margin:0; padding-left:18px; }
+      .about-story li + li { margin-top:7px; }
+      @media (max-width:900px) { .header-inner,.summary,.diagram-head,.notes,.about-story { grid-template-columns:1fr; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <div>
+          <div class="eyebrow">Reference Example</div>
+          <h1>Enterprise RAG Architecture Diagrams</h1>
+          <p class="subtitle">Permission-aware retrieval, citations, freshness, metadata filters, and conflict detection for enterprise knowledge systems.</p>
+        </div>
+        <nav class="tabs" aria-label="Diagram tabs">
+          <button class="active" data-target="logical">Logical</button>
+          <button data-target="physical">Physical</button>
+          <button data-target="runtime">Runtime Sequence</button>
+          <button data-target="code">Code Calling Sequence</button>
+          <button data-target="about">About</button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="summary" aria-label="Diagram summary">
+        <div><span>System</span><strong>Enterprise RAG</strong></div>
+        <div><span>Primary Guardrail</span><strong>Permission-aware retrieval</strong></div>
+        <div><span>Answer Contract</span><strong>Citation-backed</strong></div>
+        <div><span>Risk Handling</span><strong>Conflict review</strong></div>
+      </section>
+
+      <section id="about" class="diagram-card">
+        <div class="diagram-head"><div><h2>About This Architecture</h2><p>Story and technical intent behind enterprise retrieval-augmented generation.</p></div></div>
+        <div class="about-story">
+          <article>
+            <h3>The Problem It Solves</h3>
+            <p>Enterprise knowledge is usually scattered across wikis, document stores, CRM systems, tickets, and shared drives. A model can only answer safely if it retrieves the right sources, respects permissions, and shows evidence. A good answer from the wrong document, or from a document the user cannot access, is a production incident.</p>
+            <p>This architecture splits the problem into ingestion and serving. Ingestion turns source documents into chunks with metadata, ACLs, freshness, and source links. Serving accepts a user query, applies filters and group permissions, ranks accessible chunks, detects conflicting facts, and returns a citation-backed answer.</p>
+            <p>The key lesson is that retrieval quality and permission enforcement are part of the architecture, not details hidden behind a prompt. The model-facing answer is only as trustworthy as the retrieval path that produced it.</p>
+          </article>
+          <aside>
+            <h3>Technical Control Points</h3>
+            <ul>
+              <li><strong>Chunking:</strong> converts documents into reviewable, citable units.</li>
+              <li><strong>Metadata:</strong> supports department, source, freshness, and filtering rules.</li>
+              <li><strong>ACL filtering:</strong> removes inaccessible chunks at query time.</li>
+              <li><strong>Scoring:</strong> ranks chunks by query match and freshness.</li>
+              <li><strong>Citations:</strong> attach document, chunk, source URI, and quote evidence.</li>
+              <li><strong>Conflict detection:</strong> routes contradictory facts to review instead of answering directly.</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section id="logical" class="diagram-card active">
+        <div class="diagram-head"><div><h2>Logical Architecture</h2><p>Ingestion creates searchable chunks; query execution filters by metadata and permissions before composing citations.</p></div><a href="logical.md">Source Markdown</a></div>
+        <div class="diagram-body"><div class="diagram-frame"><div class="mermaid">
+flowchart LR
+  Sources[Enterprise Documents]
+  User[Authenticated User]
+  subgraph Ingestion[Ingestion Path]
+    Loader[Document Loader]
+    Chunker[Chunking]
+    Metadata[Metadata and ACL Capture]
+    Index[Index Writer]
+  end
+  subgraph Query[RAG Query Path]
+    API[Query API]
+    Filters[Metadata Filters]
+    ACL[Permission Filter]
+    Retriever[Retriever and Scorer]
+    Conflict[Conflict Detector]
+    Answer[Answer Builder]
+    Citations[Citation Builder]
+  end
+  Sources --> Loader --> Chunker --> Metadata --> Index
+  User --> API --> Filters --> ACL --> Retriever --> Conflict
+  Index --> Retriever
+  Conflict -->|consistent| Answer --> Citations --> User
+  Conflict -->|conflict| Review[Human Review]
+  Review --> User
+  classDef ingest fill:#eff6ff,stroke:#2563eb,color:#172033,stroke-width:1.5px;
+  classDef query fill:#ecfeff,stroke:#0f766e,color:#134e4a,stroke-width:1.5px;
+  classDef review fill:#fff7ed,stroke:#b45309,color:#7c2d12,stroke-width:1.5px;
+  classDef terminal fill:#f8fafc,stroke:#64748b,color:#172033,stroke-width:1.5px;
+  class Loader,Chunker,Metadata,Index ingest;
+  class API,Filters,ACL,Retriever,Conflict,Answer,Citations query;
+  class Review review;
+  class Sources,User terminal;
+        </div></div></div>
+        <div class="notes"><div><strong>Indexing Is Separate</strong><span>Ingestion can evolve without changing the serving API.</span></div><div><strong>ACL Is Runtime</strong><span>Permissions are checked during retrieval, not only at ingest time.</span></div><div><strong>Citations Are Required</strong><span>Answers carry source evidence back to the user.</span></div></div>
+      </section>
+
+      <section id="physical" class="diagram-card">
+        <div class="diagram-head"><div><h2>Physical Architecture</h2><p>Deployable view of source connectors, ingestion workers, stores, serving runtime, and operations.</p></div><a href="physical.md">Source Markdown</a></div>
+        <div class="diagram-body"><div class="diagram-frame"><div class="mermaid">
+flowchart LR
+  subgraph Sources[Source Systems]
+    Wiki[Wiki]
+    Drive[Document Store]
+    CRM[CRM Knowledge]
+  end
+  subgraph Ingestion[Ingestion Runtime]
+    Connector[Source Connectors]
+    Parser[Parser and Extractor]
+    Chunker[Chunking Worker]
+    Writer[Index Writer]
+  end
+  subgraph Serving[RAG Serving Runtime]
+    API[RAG API]
+    Identity[Identity and Groups]
+    Filter[ACL and Metadata Filter]
+    Retrieve[Retriever]
+    Compose[Answer and Citation Composer]
+  end
+  subgraph Stores[Stateful Stores]
+    DocStore[(Document Metadata)]
+    Index[(Chunk Index)]
+    ACLStore[(ACL Snapshot)]
+    Eval[(Eval Cases)]
+    Audit[(Query Audit)]
+  end
+  subgraph Ops[Operations]
+    Freshness[Freshness Monitor]
+    Metrics[Metrics and Logs]
+    Replay[Retrieval Replay]
+  end
+  Wiki --> Connector
+  Drive --> Connector
+  CRM --> Connector
+  Connector --> Parser --> Chunker --> Writer
+  Writer --> DocStore
+  Writer --> Index
+  Writer --> ACLStore
+  API --> Identity --> Filter --> Retrieve --> Compose
+  ACLStore --> Filter
+  DocStore --> Filter
+  Index --> Retrieve
+  Compose --> Audit
+  Eval --> Replay
+  Audit --> Replay
+  DocStore --> Freshness
+  API --> Metrics
+  classDef source fill:#f8fafc,stroke:#64748b,color:#172033,stroke-width:1.5px;
+  classDef ingest fill:#eff6ff,stroke:#2563eb,color:#172033,stroke-width:1.5px;
+  classDef serve fill:#ecfeff,stroke:#0f766e,color:#134e4a,stroke-width:1.5px;
+  classDef store fill:#fff7ed,stroke:#b45309,color:#7c2d12,stroke-width:1.5px;
+  classDef ops fill:#f0fdf4,stroke:#15803d,color:#14532d,stroke-width:1.5px;
+  class Wiki,Drive,CRM source;
+  class Connector,Parser,Chunker,Writer ingest;
+  class API,Identity,Filter,Retrieve,Compose serve;
+  class DocStore,Index,ACLStore,Eval,Audit store;
+  class Freshness,Metrics,Replay ops;
+        </div></div></div>
+        <div class="notes"><div><strong>Source Sync Matters</strong><span>Freshness and deletion handling are production concerns.</span></div><div><strong>Stores Are Separate</strong><span>Metadata, ACLs, chunks, audit, and eval cases have different lifecycles.</span></div><div><strong>Replay Supports Quality</strong><span>Query audit can feed retrieval regression tests.</span></div></div>
+      </section>
+
+      <section id="runtime" class="diagram-card">
+        <div class="diagram-head"><div><h2>Runtime Sequence</h2><p>One query through chunk search, metadata filtering, ACL enforcement, scoring, conflict detection, and answer building.</p></div><a href="runtime-sequence.md">Source Markdown</a></div>
+        <div class="diagram-body"><div class="diagram-frame sequence"><div class="mermaid">
+sequenceDiagram
+  autonumber
+  participant U as User
+  participant R as RAG Service
+  participant I as Chunk Index
+  participant A as ACL Filter
+  participant S as Scorer
+  participant C as Conflict Detector
+  participant B as Answer Builder
+  U->>R: Submit query with groups and filters
+  R->>I: Search candidate chunks
+  I-->>R: Matching chunks
+  R->>A: Apply metadata and ACL filters
+  alt No accessible chunks
+    A-->>R: no allowed hits
+    R-->>U: no_answer with denied count
+  else Accessible chunks
+    A-->>S: allowed chunks
+    S-->>R: ranked hits by score and freshness
+    R->>C: Detect conflicting facts
+    alt Conflict found
+      C-->>R: conflict_detected
+      R-->>U: needs_review with citations
+    else No conflict
+      C-->>R: consistent sources
+      R->>B: Build grounded answer and citations
+      B-->>R: answer payload
+      R-->>U: answered with citations
+    end
+  end
+        </div></div></div>
+        <div class="notes"><div><strong>Denied Hits Are Counted</strong><span>The system can observe permission filtering without leaking content.</span></div><div><strong>Freshness Breaks Ties</strong><span>Newer sources win when scores are equal.</span></div><div><strong>Conflicts Stop Answers</strong><span>Contradictory facts route to review.</span></div></div>
+      </section>
+
+      <section id="code" class="diagram-card">
+        <div class="diagram-head"><div><h2>Code Calling Sequence</h2><p>Actual method flow for ingestion and query answering in the Enterprise RAG MVP.</p></div><a href="code-calling-sequence.md">Source Markdown</a></div>
+        <div class="diagram-body"><div class="diagram-frame sequence"><div class="mermaid">
+sequenceDiagram
+  autonumber
+  participant Test as test_enterprise_rag.py
+  participant S as EnterpriseRagService
+  participant Index as InMemoryRagIndex
+  participant Chunk as chunking.py
+  participant Retrieve as retrieval.py
+  participant Answer as RagAnswer
+  Test->>S: 01. ingest(documents)
+  S->>Index: 02. ingest(documents)
+  Index->>Chunk: 03. chunk_document(document)
+  Chunk-->>Index: 04. list[Chunk]
+  Test->>S: 05. answer(QueryRequest)
+  S->>Index: 06. search(request)
+  Index->>Retrieve: 07. _matches_filters(chunk, filters)
+  Index-->>S: 08. hits, denied_count
+  alt No hits
+    S->>Answer: 09a. RagAnswer(no_answer)
+    Answer-->>Test: 10a. no_answer
+  else Hits found
+    S->>S: 09b. _conflicting_refund_windows(hits)
+    alt Conflict
+      S->>S: 10c. _citation(hit)
+      S->>Answer: 11c. RagAnswer(needs_review)
+      Answer-->>Test: 12c. needs_review
+    else Consistent
+      S->>S: 10d. _citation(hit)
+      S->>Answer: 11d. RagAnswer(answered)
+      Answer-->>Test: 12d. answered
+    end
+  end
+        </div></div></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Step</th><th>Method</th><th>Purpose</th><th>Input</th><th>Output</th></tr></thead>
+            <tbody>
+              <tr><td><code>01</code></td><td><code>EnterpriseRagService.ingest()</code></td><td>Starts ingestion.</td><td><code>list[Document]</code></td><td>Indexed chunks.</td></tr>
+              <tr><td><code>03</code></td><td><code>chunk_document()</code></td><td>Splits text and preserves ACL/metadata.</td><td><code>Document</code></td><td><code>list[Chunk]</code>.</td></tr>
+              <tr><td><code>05</code></td><td><code>EnterpriseRagService.answer()</code></td><td>Coordinates retrieval and response shaping.</td><td><code>QueryRequest</code></td><td><code>RagAnswer</code>.</td></tr>
+              <tr><td><code>06</code></td><td><code>InMemoryRagIndex.search()</code></td><td>Scores, filters, enforces ACLs, sorts by freshness.</td><td>Query and user groups.</td><td>Hits and denied count.</td></tr>
+              <tr><td><code>09b</code></td><td><code>_conflicting_refund_windows()</code></td><td>Detects contradictory source facts.</td><td>Retrieval hits.</td><td>Boolean conflict flag.</td></tr>
+              <tr><td><code>10c/10d</code></td><td><code>_citation()</code></td><td>Builds source citations from chunks.</td><td><code>RetrievalHit</code>.</td><td><code>Citation</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.initialize({ startOnLoad:false, securityLevel:"strict", theme:"base", flowchart:{ htmlLabels:true, curve:"basis", nodeSpacing:48, rankSpacing:58, padding:18 }, sequence:{ actorMargin:64, diagramMarginX:24, diagramMarginY:20, messageMargin:42, mirrorActors:false }, themeVariables:{ fontFamily:"Inter, ui-sans-serif, system-ui", fontSize:"16px", primaryColor:"#ecfeff", primaryTextColor:"#162033", primaryBorderColor:"#0f766e", lineColor:"#5d6b82", clusterBkg:"#f9fbfd", clusterBorder:"#d7e0ea", actorBkg:"#ecfeff", actorBorder:"#0f766e", actorTextColor:"#162033", sequenceNumberColor:"#162033", signalColor:"#475569", signalTextColor:"#162033", noteBkgColor:"#fffbeb", noteTextColor:"#162033", noteBorderColor:"#b45309" } });
+      async function renderDiagram(id) { const node = document.querySelector(`#${id} .mermaid`); if (!node || node.dataset.rendered === "true") return; try { await mermaid.run({ nodes:[node] }); node.dataset.rendered = "true"; } catch (error) { node.innerHTML = `<pre style="white-space:pre-wrap;color:#b91c1c">${String(error)}</pre>`; } }
+      function activateTab(target) { document.querySelectorAll("[data-target]").forEach((item) => item.classList.toggle("active", item.dataset.target === target)); document.querySelectorAll(".diagram-card").forEach((card) => card.classList.toggle("active", card.id === target)); renderDiagram(target); }
+      document.querySelectorAll("[data-target]").forEach((button) => button.addEventListener("click", () => activateTab(button.dataset.target)));
+      renderDiagram("logical");
+    </script>
+  <footer class="author-attribution" style="border-top:1px solid #cbd5e1;color:#475569;font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;margin:48px auto 0;max-width:980px;padding:16px 24px 32px;">
+Author: <a href="https://www.linkedin.com/in/saralabiswal">Sarala Biswal</a> | <a href="https://github.com/saralabiswal">GitHub</a>
+</footer>
+</body>
+</html>

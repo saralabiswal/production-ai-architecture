@@ -1,0 +1,6 @@
+[project]
+name = "unstructured-document-extraction-lab"
+version = "0.1.0"
+description = "Dependency-light unstructured document extraction architecture lab"
+requires-python = ">=3.11"
+dependencies = []

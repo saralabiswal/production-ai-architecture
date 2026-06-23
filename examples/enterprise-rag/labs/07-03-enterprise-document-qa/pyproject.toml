@@ -1,0 +1,6 @@
+[project]
+name = "enterprise-document-qa-lab"
+version = "0.1.0"
+description = "Dependency-light enterprise document question answering architecture lab"
+requires-python = ">=3.11"
+dependencies = []

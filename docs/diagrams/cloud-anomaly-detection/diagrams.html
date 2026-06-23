@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<meta name="author" content="Sarala Biswal">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cloud Anomaly Detection Architecture Diagrams</title>
+    <style>
+      body { margin:0; background:#f8fafc; color:#0f172a; font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+      header, main { max-width:1180px; margin:0 auto; padding:20px; }
+      header { border-bottom:1px solid #d7e0ea; background:#fff; }
+      h1 { margin:0; font-size:28px; }
+      p { color:#475569; }
+      .tabs { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 18px; }
+      button { min-height:36px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; font:inherit; font-weight:700; cursor:pointer; padding:0 12px; }
+      button.active { border-color:#0f766e; background:#ecfeff; color:#115e59; }
+      section { display:none; border:1px solid #d7e0ea; border-radius:8px; background:#fff; padding:16px; }
+      section.active { display:block; }
+      pre { overflow:auto; }
+      .about-grid { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(260px,.85fr); gap:16px; }
+      .about-grid article,.about-grid aside { border:1px solid #d7e0ea; border-radius:8px; padding:16px; }
+      .about-grid h3 { margin:0 0 8px; font-size:16px; }
+      .about-grid p,.about-grid li { color:#475569; }
+      .about-grid ul { margin:0; padding-left:18px; }
+      .about-grid li + li { margin-top:7px; }
+      @media (max-width:820px) { .about-grid { grid-template-columns:1fr; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Cloud Anomaly Detection Architecture Diagrams</h1>
+      <p>Mermaid views for blueprint 7.30 and the runnable cloud anomaly detection lab.</p>
+    </header>
+    <main>
+      <div class="tabs">
+        <button class="active" data-tab="logical">Logical</button>
+        <button data-tab="physical">Physical</button>
+        <button data-tab="runtime">Runtime</button>
+        <button data-tab="code">Code</button>
+        <button data-tab="about">About</button>
+      </div>
+      <section id="about">
+        <h2>About This Architecture</h2>
+        <div class="about-grid">
+          <article>
+            <h3>The Problem It Solves</h3>
+            <p>Cloud platforms emit many noisy signals. An anomaly system needs baselines, severity, and correlation so it creates incidents for meaningful problems rather than alerting on every metric spike.</p>
+            <p>This architecture turns telemetry into findings, correlates them by service, and creates incidents only when signals justify action.</p>
+          </article>
+          <aside>
+            <h3>Technical Control Points</h3>
+            <ul>
+              <li><strong>Policy:</strong> invalid metric batches are denied.</li>
+              <li><strong>Baseline:</strong> each metric has expected behavior.</li>
+              <li><strong>Detection:</strong> deviations become findings.</li>
+              <li><strong>Severity:</strong> large deviations are critical.</li>
+              <li><strong>Correlation:</strong> related findings create incidents.</li>
+              <li><strong>Audit:</strong> outcomes and reasons are recorded.</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+      <section id="logical" class="active"><h2>Logical View</h2><pre class="mermaid">
+flowchart LR
+  Metrics[Metric Batch] --> Service[Anomaly Detection Service]
+  Service --> Policy[Batch Policy]
+  Policy --> Baselines[Baseline Lookup]
+  Baselines --> Detection[Anomaly Detection]
+  Detection --> Correlation[Correlation]
+  Correlation --> Incident[Incident and Runbook]
+  Incident --> Audit[Audit]
+  Audit --> Response[Anomaly Response]
+      </pre></section>
+      <section id="physical"><h2>Physical View</h2><pre class="mermaid">
+flowchart TB
+  Cloud[Cloud Telemetry] --> Stream[Telemetry Stream]
+  Stream --> Service[Anomaly Service]
+  Service --> Baselines[(Baseline Store)]
+  Service --> Topology[(Service Topology)]
+  Service --> Incidents[Incident Manager]
+  Service --> Runbooks[(Runbook Store)]
+  Service --> Audit[(Audit Store)]
+  Ops[On-call] --> Incidents
+      </pre></section>
+      <section id="runtime"><h2>Runtime Sequence</h2><pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant T as Telemetry
+  participant S as Anomaly Service
+  participant B as Baselines
+  participant D as Detector
+  participant C as Correlator
+  participant A as Audit
+  T->>S: Submit metric batch
+  S->>S: Check idempotency key
+  S->>B: Load baselines
+  S->>D: Detect anomalies
+  alt No findings
+    S->>A: Write normal audit
+    S-->>T: normal
+  else Findings
+    S->>C: Correlate findings
+    S->>A: Write anomaly/incident audit
+    S-->>T: anomaly or incident
+  end
+      </pre></section>
+      <section id="code"><h2>Code Calling Sequence</h2><pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant Test as test_cloud_anomaly_detection.py
+  participant Req as AnomalyRequest
+  participant Service as CloudAnomalyDetectionService
+  participant Policy as policy.py
+  participant Detector as AnomalyDetector
+  participant Baselines as BaselineRepository
+  participant Correlator as IncidentCorrelator
+  participant Audit as AuditLog
+  Test->>Req: 01. AnomalyRequest(...)
+  Test->>Service: 02. analyze(request)
+  Service->>Service: 03. check idempotency cache
+  Service->>Policy: 04. evaluate_request(request)
+  Service->>Detector: 05. detect(metrics)
+  Detector->>Baselines: 06. get(service, metric)
+  Service->>Correlator: 07. correlate(findings)
+  Service->>Audit: 08. write(...)
+  Service-->>Test: 09. AnomalyResponse
+      </pre></section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.initialize({ startOnLoad: true, securityLevel: "loose" });
+      document.querySelectorAll("button[data-tab]").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll("button[data-tab]").forEach((item) => item.classList.remove("active"));
+          document.querySelectorAll("section").forEach((section) => section.classList.remove("active"));
+          button.classList.add("active");
+          document.getElementById(button.dataset.tab).classList.add("active");
+        });
+      });
+    </script>
+  <footer class="author-attribution" style="border-top:1px solid #cbd5e1;color:#475569;font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;margin:48px auto 0;max-width:980px;padding:16px 24px 32px;">
+Author: <a href="https://www.linkedin.com/in/saralabiswal">Sarala Biswal</a> | <a href="https://github.com/saralabiswal">GitHub</a>
+</footer>
+</body>
+</html>

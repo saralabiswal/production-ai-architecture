@@ -1,0 +1,6 @@
+[project]
+name = "customer-support-chatbot-lab"
+version = "0.1.0"
+description = "Dependency-light customer support chatbot architecture lab"
+requires-python = ">=3.11"
+dependencies = []
