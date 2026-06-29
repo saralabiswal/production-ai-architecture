@@ -9,7 +9,7 @@
 | LinkedIn | https://www.linkedin.com/in/saralabiswal |
 | GitHub | https://github.com/saralabiswal |
 
-This view maps blueprint `7.1` to the concrete methods in `examples/agent-workflow/labs/07-01-ai-coding-agent`.
+This view maps blueprint `BP-01` to the concrete methods in `examples/agent-workflow/labs/bp-01-ai-coding-agent`.
 
 ```mermaid
 sequenceDiagram

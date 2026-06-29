@@ -24,9 +24,9 @@ Multi-tenant AI systems must carry tenant boundaries through every layer of the 
 
 ## Used By
 
-- `7.1` Enterprise coding agent
-- `7.3` Enterprise document Q&A
-- `7.24` AI gateway
-- `7.27` Multi-tenant chatbot platform
-- `7.31` Financial document processing
+- `BP-01` Enterprise coding agent
+- `BP-03` Enterprise document Q&A
+- `BP-24` AI gateway
+- `BP-27` Multi-tenant chatbot platform
+- `BP-31` Financial document processing
 

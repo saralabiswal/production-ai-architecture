@@ -207,14 +207,14 @@ Core metrics:
 
 ## Used By
 
-- `7.16` Latency vs quality trade-offs
-- `7.17` Caching strategies
-- `7.18` Rate limiting and cost management
-- `7.19` Failover and fallback
-- `7.21` Graceful degradation
-- `7.24` Organization-wide AI gateway/proxy
-- `7.27` Multi-tenant chatbot platform
-- `7.35` Multi-agent workflow system
+- `BP-16` Latency vs quality trade-offs
+- `BP-17` Caching strategies
+- `BP-18` Rate limiting and cost management
+- `BP-19` Failover and fallback
+- `BP-21` Graceful degradation
+- `BP-24` Organization-wide AI gateway/proxy
+- `BP-27` Multi-tenant chatbot platform
+- `BP-35` Multi-agent workflow system
 
 ## Reference Implementation
 

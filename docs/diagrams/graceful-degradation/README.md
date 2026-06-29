@@ -9,10 +9,10 @@
 | LinkedIn | https://www.linkedin.com/in/saralabiswal |
 | GitHub | https://github.com/saralabiswal |
 
-Diagram package for blueprint `7.21` and the runnable lab in:
+Diagram package for blueprint `BP-21` and the runnable lab in:
 
 ```text
-examples/ai-gateway/labs/07-21-graceful-degradation/
+examples/ai-gateway/labs/bp-21-graceful-degradation/
 ```
 
 ## Views

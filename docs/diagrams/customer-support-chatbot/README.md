@@ -9,7 +9,7 @@
 | LinkedIn | https://www.linkedin.com/in/saralabiswal |
 | GitHub | https://github.com/saralabiswal |
 
-This package supports `examples/agent-workflow/labs/07-02-customer-support-chatbot` and blueprint `7.2`.
+This package supports `examples/agent-workflow/labs/bp-02-customer-support-chatbot` and blueprint `BP-02`.
 
 ## Views
 
@@ -21,4 +21,4 @@ This package supports `examples/agent-workflow/labs/07-02-customer-support-chatb
 
 ## Reading Order
 
-Start with the logical view to understand responsibilities. Use the runtime sequence to inspect one customer message. Use the code calling sequence while reading `examples/agent-workflow/labs/07-02-customer-support-chatbot/app/service.py`.
+Start with the logical view to understand responsibilities. Use the runtime sequence to inspect one customer message. Use the code calling sequence while reading `examples/agent-workflow/labs/bp-02-customer-support-chatbot/app/service.py`.

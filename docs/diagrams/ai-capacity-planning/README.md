@@ -9,10 +9,10 @@
 | LinkedIn | https://www.linkedin.com/in/saralabiswal |
 | GitHub | https://github.com/saralabiswal |
 
-Diagram package for blueprint `7.26` and the runnable lab in:
+Diagram package for blueprint `BP-26` and the runnable lab in:
 
 ```text
-examples/ai-gateway/labs/07-26-ai-capacity-planning/
+examples/ai-gateway/labs/bp-26-ai-capacity-planning/
 ```
 
 ## Views

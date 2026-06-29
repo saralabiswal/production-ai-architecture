@@ -51,9 +51,9 @@ Blueprint-specific runnable labs live inside the broad example that owns the arc
 
 | Blueprint | Lab | Parent Example |
 | --- | --- | --- |
-| `7.1` AI coding agent | [AI Coding Agent](agent-workflow/labs/07-01-ai-coding-agent/) | [Agent Workflow](agent-workflow/) |
-| `7.2` Customer support chatbot | [Customer Support Chatbot](agent-workflow/labs/07-02-customer-support-chatbot/) | [Agent Workflow](agent-workflow/) |
-| `7.16` Latency vs quality | [Latency Quality Router](ai-gateway/labs/07-16-latency-quality-router/) | [AI Gateway](ai-gateway/) |
+| `BP-01` AI coding agent | [AI Coding Agent](agent-workflow/labs/bp-01-ai-coding-agent/) | [Agent Workflow](agent-workflow/) |
+| `BP-02` Customer support chatbot | [Customer Support Chatbot](agent-workflow/labs/bp-02-customer-support-chatbot/) | [Agent Workflow](agent-workflow/) |
+| `BP-16` Latency vs quality | [Latency Quality Router](ai-gateway/labs/bp-16-latency-vs-quality/) | [AI Gateway](ai-gateway/) |
 
 ## Implementation Standard
 
@@ -71,10 +71,10 @@ From the repository root:
 
 ```bash
 python3 -m unittest discover -s examples/ai-gateway/tests
-python3 -m unittest discover -s examples/ai-gateway/labs/07-16-latency-quality-router/tests
+python3 -m unittest discover -s examples/ai-gateway/labs/bp-16-latency-vs-quality/tests
 python3 -m unittest discover -s examples/agent-workflow/tests
-python3 -m unittest discover -s examples/agent-workflow/labs/07-01-ai-coding-agent/tests
-python3 -m unittest discover -s examples/agent-workflow/labs/07-02-customer-support-chatbot/tests
+python3 -m unittest discover -s examples/agent-workflow/labs/bp-01-ai-coding-agent/tests
+python3 -m unittest discover -s examples/agent-workflow/labs/bp-02-customer-support-chatbot/tests
 python3 -m unittest discover -s examples/enterprise-rag/tests
 python3 -m unittest discover -s examples/evaluation-harness/tests
 python3 -m unittest discover -s examples/governance-moderation/tests

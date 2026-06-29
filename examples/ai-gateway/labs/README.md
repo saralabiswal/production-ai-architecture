@@ -13,13 +13,13 @@ Labs are blueprint-specific runnable extensions that belong to the AI Gateway an
 
 | Blueprint | Lab | Purpose |
 | --- | --- | --- |
-| `7.6` | [Real-time AI Recommendation](07-06-real-time-recommendation/) | Online features, candidate retrieval, eligibility filters, ranking, fallback, audit, and idempotent replay. |
-| `7.16` | [Latency Quality Router](07-16-latency-quality-router/) | Task profiles, latency budgets, quality-depth reduction, validation, and degradation. |
-| `7.17` | [LLM Caching Strategies](07-17-llm-caching-strategies/) | Exact cache, semantic-style cache, TTL, bypass rules, invalidation, audit, and idempotency. |
-| `7.18` | [Rate Limiting and Cost Management](07-18-rate-limiting-cost-management/) | Tenant plans, request windows, token cost estimates, budget reservations, warnings, audit, and idempotency. |
-| `7.19` | [Failover and Fallback](07-19-failover-fallback/) | Primary routes, provider health, circuit breaking, fallback routing, degraded responses, audit, and idempotency. |
-| `7.20` | [High Availability and Fault Tolerance](07-20-high-availability-fault-tolerance/) | Zone-aware instances, critical dependency gates, degraded dependencies, retry, unavailable outcomes, audit, and idempotency. |
-| `7.21` | [Graceful Degradation](07-21-graceful-degradation/) | Model-unavailable fallback ladder with cache, template, review queue, unavailable status, audit, and idempotency. |
-| `7.22` | [Multi-region AI Deployment](07-22-multi-region-ai-deployment/) | Residency filtering, regional health, replication lag, latency selection, cross-region failover, audit, and idempotency. |
-| `7.26` | [AI Capacity Planning](07-26-ai-capacity-planning/) | Workload forecasts, token demand, concurrency, provider quota, replica sizing, recommendations, audit, and idempotency. |
-| `7.36` | [Real-time Transcription](07-36-real-time-transcription/) | Stream admission, chunk ordering, latency degradation, partial/final transcripts, audit, and idempotency. |
+| `BP-06` | [Real-time AI Recommendation](bp-06-real-time-recommendation/) | Online features, candidate retrieval, eligibility filters, ranking, fallback, audit, and idempotent replay. |
+| `BP-16` | [Latency Quality Router](bp-16-latency-vs-quality/) | Task profiles, latency budgets, quality-depth reduction, validation, and degradation. |
+| `BP-17` | [LLM Caching Strategies](bp-17-llm-caching-strategies/) | Exact cache, semantic-style cache, TTL, bypass rules, invalidation, audit, and idempotency. |
+| `BP-18` | [Rate Limiting and Cost Management](bp-18-rate-limiting-cost-management/) | Tenant plans, request windows, token cost estimates, budget reservations, warnings, audit, and idempotency. |
+| `BP-19` | [Failover and Fallback](bp-19-failover-fallback/) | Primary routes, provider health, circuit breaking, fallback routing, degraded responses, audit, and idempotency. |
+| `BP-20` | [High Availability and Fault Tolerance](bp-20-high-availability-fault-tolerance/) | Zone-aware instances, critical dependency gates, degraded dependencies, retry, unavailable outcomes, audit, and idempotency. |
+| `BP-21` | [Graceful Degradation](bp-21-graceful-degradation/) | Model-unavailable fallback ladder with cache, template, review queue, unavailable status, audit, and idempotency. |
+| `BP-22` | [Multi-region AI Deployment](bp-22-multi-region-ai-deployment/) | Residency filtering, regional health, replication lag, latency selection, cross-region failover, audit, and idempotency. |
+| `BP-26` | [AI Capacity Planning](bp-26-ai-capacity-planning/) | Workload forecasts, token demand, concurrency, provider quota, replica sizing, recommendations, audit, and idempotency. |
+| `BP-36` | [Real-time Transcription](bp-36-real-time-transcription/) | Stream admission, chunk ordering, latency degradation, partial/final transcripts, audit, and idempotency. |

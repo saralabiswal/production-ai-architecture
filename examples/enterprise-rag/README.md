@@ -88,25 +88,25 @@ OK
 
 | Blueprint | Lab | Purpose |
 | --- | --- | --- |
-| `7.3` | [Enterprise Document Q&A](labs/07-03-enterprise-document-qa/) | Permission-aware document question answering with citations, freshness, conflicts, no-answer behavior, and audit. |
-| `7.7` | [Multi-modal Search](labs/07-07-multimodal-search/) | Text, image, audio, and video search with modality filters, score fusion, access control, denied-result accounting, and audit. |
-| `7.11` | [Unstructured Document Extraction](labs/07-11-unstructured-document-extraction/) | Access policy, parsing/OCR boundary, document classification, schema extraction, validation, review, audit, and idempotency. |
-| `7.14` | [Legal Document Review](labs/07-14-legal-document-review/) | Access policy, clause extraction, approved playbooks, risk findings, counsel review packets, audit, and idempotency. |
-| `7.23` | [E-commerce AI Search](labs/07-23-ecommerce-ai-search/) | Product retrieval, search policy, stock filtering, preference ranking, grounded answers, audit, and idempotency. |
-| `7.25` | [Conflicting-source RAG](labs/07-25-conflicting-source-rag/) | Permission-aware retrieval, claim extraction, conflict detection, needs-review responses, citations, audit, and idempotency. |
-| `7.28` | [Meeting Summarizer](labs/07-28-meeting-summarizer/) | Meeting access, bulk queueing, transcript chunking, map-reduce summaries, action items, audit, and idempotency. |
-| `7.31` | [Financial Document Processing](labs/07-31-financial-document-processing/) | Access policy, document classification, field extraction, validation, review routing, audit, and idempotency. |
+| `BP-03` | [Enterprise Document Q&A](labs/bp-03-enterprise-document-qa/) | Permission-aware document question answering with citations, freshness, conflicts, no-answer behavior, and audit. |
+| `BP-07` | [Multi-modal Search](labs/bp-07-multimodal-search/) | Text, image, audio, and video search with modality filters, score fusion, access control, denied-result accounting, and audit. |
+| `BP-11` | [Unstructured Document Extraction](labs/bp-11-unstructured-document-extraction/) | Access policy, parsing/OCR boundary, document classification, schema extraction, validation, review, audit, and idempotency. |
+| `BP-14` | [Legal Document Review](labs/bp-14-legal-document-review/) | Access policy, clause extraction, approved playbooks, risk findings, counsel review packets, audit, and idempotency. |
+| `BP-23` | [E-commerce AI Search](labs/bp-23-ecommerce-ai-search/) | Product retrieval, search policy, stock filtering, preference ranking, grounded answers, audit, and idempotency. |
+| `BP-25` | [Conflicting-source RAG](labs/bp-25-conflicting-source-rag/) | Permission-aware retrieval, claim extraction, conflict detection, needs-review responses, citations, audit, and idempotency. |
+| `BP-28` | [Meeting Summarizer](labs/bp-28-meeting-summarizer/) | Meeting access, bulk queueing, transcript chunking, map-reduce summaries, action items, audit, and idempotency. |
+| `BP-31` | [Financial Document Processing](labs/bp-31-financial-document-processing/) | Access policy, document classification, field extraction, validation, review routing, audit, and idempotency. |
 
 ## Related Blueprints
 
-- `7.3` Enterprise document question answering
-- [7.7 Multi-modal search](../../docs/blueprints/07-07-multimodal-search.md)
-- [7.11 Document extraction](../../docs/blueprints/07-11-unstructured-document-extraction.md)
-- [7.14 Legal document review](../../docs/blueprints/07-14-legal-document-review.md)
-- [7.23 E-commerce search](../../docs/blueprints/07-23-ecommerce-ai-search.md)
-- [7.25 Conflicting-source Retrieval-Augmented Generation](../../docs/blueprints/07-25-conflicting-source-rag.md)
-- [7.28 Meeting summarizer](../../docs/blueprints/07-28-meeting-summarizer.md)
-- [7.31 Financial document processing](../../docs/blueprints/07-31-financial-document-processing.md)
+- `BP-03` Enterprise document question answering
+- [BP-07 Multi-modal search](../../docs/blueprints/bp-07-multimodal-search.md)
+- [BP-11 Document extraction](../../docs/blueprints/bp-11-unstructured-document-extraction.md)
+- [BP-14 Legal document review](../../docs/blueprints/bp-14-legal-document-review.md)
+- [BP-23 E-commerce search](../../docs/blueprints/bp-23-ecommerce-ai-search.md)
+- [BP-25 Conflicting-source Retrieval-Augmented Generation](../../docs/blueprints/bp-25-conflicting-source-rag.md)
+- [BP-28 Meeting summarizer](../../docs/blueprints/bp-28-meeting-summarizer.md)
+- [BP-31 Financial document processing](../../docs/blueprints/bp-31-financial-document-processing.md)
 
 ## Production Hardening
 

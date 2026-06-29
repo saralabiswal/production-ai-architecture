@@ -9,7 +9,7 @@
 | LinkedIn | https://www.linkedin.com/in/saralabiswal |
 | GitHub | https://github.com/saralabiswal |
 
-This package supports `examples/agent-workflow/labs/07-01-ai-coding-agent` and blueprint `7.1`.
+This package supports `examples/agent-workflow/labs/bp-01-ai-coding-agent` and blueprint `BP-01`.
 
 ## Views
 
@@ -21,4 +21,4 @@ This package supports `examples/agent-workflow/labs/07-01-ai-coding-agent` and b
 
 ## Reading Order
 
-Start with the logical view to understand the control responsibilities. Use the runtime sequence to inspect one request. Use the code calling sequence while reading `examples/agent-workflow/labs/07-01-ai-coding-agent/app/service.py`.
+Start with the logical view to understand the control responsibilities. Use the runtime sequence to inspect one request. Use the code calling sequence while reading `examples/agent-workflow/labs/bp-01-ai-coding-agent/app/service.py`.

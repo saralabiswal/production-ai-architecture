@@ -37,7 +37,7 @@ Use this template when a document, blueprint, lab, or book chapter needs visible
 
 If referencing this material, cite it as:
 
-> Sarala Biswal, "Document Title," Production AI Architecture Blueprints, YYYY.
+> Sarala Biswal, "Document Title," Production AI Architecture, YYYY.
 ```
 
 ## Contributor Block

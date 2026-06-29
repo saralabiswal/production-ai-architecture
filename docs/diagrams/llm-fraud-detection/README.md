@@ -9,10 +9,10 @@
 | LinkedIn | https://www.linkedin.com/in/saralabiswal |
 | GitHub | https://github.com/saralabiswal |
 
-Diagram package for blueprint `7.10` and the runnable lab in:
+Diagram package for blueprint `BP-10` and the runnable lab in:
 
 ```text
-examples/governance-moderation/labs/07-10-llm-fraud-detection/
+examples/governance-moderation/labs/bp-10-llm-fraud-detection/
 ```
 
 ## Views

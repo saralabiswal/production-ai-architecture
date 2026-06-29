@@ -87,23 +87,23 @@ OK
 
 | Blueprint | Lab | Purpose |
 | --- | --- | --- |
-| `7.5` | [AI Content Moderation](labs/07-05-ai-content-moderation/) | Classification signals, channel policy, review queues, quarantine, strikes, appeals, audit, and idempotency. |
-| `7.9` | [Medical Diagnosis Assistant](labs/07-09-medical-diagnosis-assistant/) | Consent policy, red-flag detection, approved guidance, clinician review packets, triage routing, audit, and idempotency. |
-| `7.10` | [LLM-powered Fraud Detection](labs/07-10-llm-fraud-detection/) | Fraud signals, LLM-style assessment, policy thresholds, analyst cases, holds, declines, audit, and idempotency. |
-| `7.32` | [Dynamic Pricing Engine](labs/07-32-dynamic-pricing-engine/) | Recommendation, margin guardrails, protected-segment review, large-change caps, audit, and idempotency. |
-| `7.33` | [Resume Screening](labs/07-33-resume-screening/) | Protected-attribute redaction, explainable criteria scoring, recruiter review, audit, and idempotency. |
-| `7.37` | [Live Streaming Content Moderation](labs/07-37-live-streaming-content-moderation/) | Text and frame signals, real-time action policy, creator strikes, review, audit, and idempotency. |
+| `BP-05` | [AI Content Moderation](labs/bp-05-content-moderation/) | Classification signals, channel policy, review queues, quarantine, strikes, appeals, audit, and idempotency. |
+| `BP-09` | [Medical Diagnosis Assistant](labs/bp-09-medical-diagnosis-assistant/) | Consent policy, red-flag detection, approved guidance, clinician review packets, triage routing, audit, and idempotency. |
+| `BP-10` | [LLM-powered Fraud Detection](labs/bp-10-llm-fraud-detection/) | Fraud signals, LLM-style assessment, policy thresholds, analyst cases, holds, declines, audit, and idempotency. |
+| `BP-32` | [Dynamic Pricing Engine](labs/bp-32-dynamic-pricing-engine/) | Recommendation, margin guardrails, protected-segment review, large-change caps, audit, and idempotency. |
+| `BP-33` | [Resume Screening](labs/bp-33-resume-screening/) | Protected-attribute redaction, explainable criteria scoring, recruiter review, audit, and idempotency. |
+| `BP-37` | [Live Streaming Content Moderation](labs/bp-37-live-streaming-content-moderation/) | Text and frame signals, real-time action policy, creator strikes, review, audit, and idempotency. |
 
 ## Related Blueprints
 
-- [7.5 Content moderation](../../docs/blueprints/07-05-content-moderation.md)
-- [7.9 Medical diagnosis assistant](../../docs/blueprints/07-09-medical-diagnosis-assistant.md)
-- [7.10 Fraud detection](../../docs/blueprints/07-10-llm-fraud-detection.md)
-- [7.32 Dynamic pricing engine](../../docs/blueprints/07-32-dynamic-pricing-engine.md)
-- [7.33 Resume screening](../../docs/blueprints/07-33-resume-screening.md)
-- [7.37 Live streaming content moderation](../../docs/blueprints/07-37-live-streaming-content-moderation.md)
-- `7.14` Legal document review
-- `7.31` Financial document processing
+- [BP-05 Content moderation](../../docs/blueprints/bp-05-content-moderation.md)
+- [BP-09 Medical diagnosis assistant](../../docs/blueprints/bp-09-medical-diagnosis-assistant.md)
+- [BP-10 Fraud detection](../../docs/blueprints/bp-10-llm-fraud-detection.md)
+- [BP-32 Dynamic pricing engine](../../docs/blueprints/bp-32-dynamic-pricing-engine.md)
+- [BP-33 Resume screening](../../docs/blueprints/bp-33-resume-screening.md)
+- [BP-37 Live streaming content moderation](../../docs/blueprints/bp-37-live-streaming-content-moderation.md)
+- `BP-14` Legal document review
+- `BP-31` Financial document processing
 
 ## Production Hardening
 

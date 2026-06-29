@@ -9,7 +9,7 @@
 | LinkedIn | https://www.linkedin.com/in/saralabiswal |
 | GitHub | https://github.com/saralabiswal |
 
-This package documents blueprint `7.33` and the runnable resume screening lab.
+This package documents blueprint `BP-33` and the runnable resume screening lab.
 
 ## Views
 

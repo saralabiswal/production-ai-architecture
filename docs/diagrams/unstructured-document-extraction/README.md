@@ -9,10 +9,10 @@
 | LinkedIn | https://www.linkedin.com/in/saralabiswal |
 | GitHub | https://github.com/saralabiswal |
 
-Diagram package for blueprint `7.11` and the runnable lab in:
+Diagram package for blueprint `BP-11` and the runnable lab in:
 
 ```text
-examples/enterprise-rag/labs/07-11-unstructured-document-extraction/
+examples/enterprise-rag/labs/bp-11-unstructured-document-extraction/
 ```
 
 ## Views

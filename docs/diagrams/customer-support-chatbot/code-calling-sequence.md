@@ -9,7 +9,7 @@
 | LinkedIn | https://www.linkedin.com/in/saralabiswal |
 | GitHub | https://github.com/saralabiswal |
 
-This view maps blueprint `7.2` to the concrete methods in `examples/agent-workflow/labs/07-02-customer-support-chatbot`.
+This view maps blueprint `BP-02` to the concrete methods in `examples/agent-workflow/labs/bp-02-customer-support-chatbot`.
 
 ```mermaid
 sequenceDiagram

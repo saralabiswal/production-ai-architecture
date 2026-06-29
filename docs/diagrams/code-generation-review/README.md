@@ -9,7 +9,7 @@
 | LinkedIn | https://www.linkedin.com/in/saralabiswal |
 | GitHub | https://github.com/saralabiswal |
 
-Diagram package for blueprint `7.4` and the runnable Code Generation and Review lab.
+Diagram package for blueprint `BP-04` and the runnable Code Generation and Review lab.
 
 Files:
 

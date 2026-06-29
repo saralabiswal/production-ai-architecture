@@ -11,7 +11,7 @@
 
 Status: MVP
 
-This example implements a small, dependency-light AI gateway that demonstrates the core production controls from blueprint `7.24`.
+This example implements a small, dependency-light AI gateway that demonstrates the core production controls from blueprint `BP-24`.
 
 It is intentionally not a model wrapper. The gateway owns deterministic control decisions around identity, policy, routing, budget, cache, fallback, audit, and response shape.
 
@@ -82,16 +82,16 @@ For implementation-level learning, use:
 
 | Blueprint | Lab | Purpose |
 | --- | --- | --- |
-| `7.6` | [Real-time AI Recommendation](labs/07-06-real-time-recommendation/) | Online features, candidate retrieval, eligibility filters, ranking, fallback, audit, and idempotent replay. |
-| `7.16` | [Latency Quality Router](labs/07-16-latency-quality-router/) | Task profiles, latency budgets, quality-depth reduction, validation, provider fallback, and quality trade-offs. |
-| `7.17` | [LLM Caching Strategies](labs/07-17-llm-caching-strategies/) | Exact cache, semantic-style cache, TTL, bypass rules, invalidation, audit, and idempotency. |
-| `7.18` | [Rate Limiting and Cost Management](labs/07-18-rate-limiting-cost-management/) | Tenant plans, request windows, token cost estimates, budget reservations, warnings, audit, and idempotency. |
-| `7.19` | [Failover and Fallback](labs/07-19-failover-fallback/) | Primary routes, provider health, circuit breaking, fallback routing, degraded responses, audit, and idempotency. |
-| `7.20` | [High Availability and Fault Tolerance](labs/07-20-high-availability-fault-tolerance/) | Zone-aware instances, critical dependency gates, degraded dependencies, retry, unavailable outcomes, audit, and idempotency. |
-| `7.21` | [Graceful Degradation](labs/07-21-graceful-degradation/) | Model-unavailable fallback ladder with cache, template, review queue, unavailable status, audit, and idempotency. |
-| `7.22` | [Multi-region AI Deployment](labs/07-22-multi-region-ai-deployment/) | Residency filtering, regional health, replication lag, latency selection, cross-region failover, audit, and idempotency. |
-| `7.26` | [AI Capacity Planning](labs/07-26-ai-capacity-planning/) | Workload forecasts, token demand, concurrency, provider quota, replica sizing, recommendations, audit, and idempotency. |
-| `7.36` | [Real-time Transcription](labs/07-36-real-time-transcription/) | Stream admission, chunk ordering, latency degradation, partial/final transcripts, audit, and idempotency. |
+| `BP-06` | [Real-time AI Recommendation](labs/bp-06-real-time-recommendation/) | Online features, candidate retrieval, eligibility filters, ranking, fallback, audit, and idempotent replay. |
+| `BP-16` | [Latency Quality Router](labs/bp-16-latency-vs-quality/) | Task profiles, latency budgets, quality-depth reduction, validation, provider fallback, and quality trade-offs. |
+| `BP-17` | [LLM Caching Strategies](labs/bp-17-llm-caching-strategies/) | Exact cache, semantic-style cache, TTL, bypass rules, invalidation, audit, and idempotency. |
+| `BP-18` | [Rate Limiting and Cost Management](labs/bp-18-rate-limiting-cost-management/) | Tenant plans, request windows, token cost estimates, budget reservations, warnings, audit, and idempotency. |
+| `BP-19` | [Failover and Fallback](labs/bp-19-failover-fallback/) | Primary routes, provider health, circuit breaking, fallback routing, degraded responses, audit, and idempotency. |
+| `BP-20` | [High Availability and Fault Tolerance](labs/bp-20-high-availability-fault-tolerance/) | Zone-aware instances, critical dependency gates, degraded dependencies, retry, unavailable outcomes, audit, and idempotency. |
+| `BP-21` | [Graceful Degradation](labs/bp-21-graceful-degradation/) | Model-unavailable fallback ladder with cache, template, review queue, unavailable status, audit, and idempotency. |
+| `BP-22` | [Multi-region AI Deployment](labs/bp-22-multi-region-ai-deployment/) | Residency filtering, regional health, replication lag, latency selection, cross-region failover, audit, and idempotency. |
+| `BP-26` | [AI Capacity Planning](labs/bp-26-ai-capacity-planning/) | Workload forecasts, token demand, concurrency, provider quota, replica sizing, recommendations, audit, and idempotency. |
+| `BP-36` | [Real-time Transcription](labs/bp-36-real-time-transcription/) | Stream admission, chunk ordering, latency degradation, partial/final transcripts, audit, and idempotency. |
 
 ## Run Tests
 
@@ -194,17 +194,17 @@ Cache hit:
 
 ## Related Blueprint and Pattern
 
-- [7.24 AI Gateway/Proxy](../../docs/blueprints/07-24-ai-gateway-proxy.md)
-- [7.17 LLM caching strategies](../../docs/blueprints/07-17-llm-caching-strategies.md)
-- [7.18 Rate limiting and cost management](../../docs/blueprints/07-18-rate-limiting-cost-management.md)
-- [7.19 Failover and fallback](../../docs/blueprints/07-19-failover-fallback.md)
-- [7.20 High availability and fault tolerance](../../docs/blueprints/07-20-high-availability-fault-tolerance.md)
-- [7.21 Graceful degradation](../../docs/blueprints/07-21-graceful-degradation.md)
-- [7.22 Multi-region AI deployment](../../docs/blueprints/07-22-multi-region-ai-deployment.md)
-- [7.26 AI capacity planning](../../docs/blueprints/07-26-ai-capacity-planning.md)
-- [7.36 Real-time transcription](../../docs/blueprints/07-36-real-time-transcription.md)
-- [7.6 Real-time AI Recommendation Lab](labs/07-06-real-time-recommendation/)
-- [7.16 Latency vs Quality Lab](labs/07-16-latency-quality-router/)
+- [BP-24 AI Gateway/Proxy](../../docs/blueprints/bp-24-ai-gateway-proxy.md)
+- [BP-17 LLM caching strategies](../../docs/blueprints/bp-17-llm-caching-strategies.md)
+- [BP-18 Rate limiting and cost management](../../docs/blueprints/bp-18-rate-limiting-cost-management.md)
+- [BP-19 Failover and fallback](../../docs/blueprints/bp-19-failover-fallback.md)
+- [BP-20 High availability and fault tolerance](../../docs/blueprints/bp-20-high-availability-fault-tolerance.md)
+- [BP-21 Graceful degradation](../../docs/blueprints/bp-21-graceful-degradation.md)
+- [BP-22 Multi-region AI deployment](../../docs/blueprints/bp-22-multi-region-ai-deployment.md)
+- [BP-26 AI capacity planning](../../docs/blueprints/bp-26-ai-capacity-planning.md)
+- [BP-36 Real-time transcription](../../docs/blueprints/bp-36-real-time-transcription.md)
+- [BP-06 Real-time AI Recommendation Lab](labs/bp-06-real-time-recommendation/)
+- [BP-16 Latency vs Quality Lab](labs/bp-16-latency-vs-quality/)
 - [AI Gateway Pattern](../../docs/patterns/ai-gateway.md)
 - [Logical Diagram](../../docs/diagrams/ai-gateway/logical.md)
 - [Physical Diagram](../../docs/diagrams/ai-gateway/physical.md)

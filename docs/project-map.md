@@ -10,6 +10,10 @@ This repository has three related but distinct layers.
 
 The governing rule: 37 blueprints map into five runnable example families, not 37 separate applications. New implementation work fits under an existing example before a new one is created.
 
+Repository IDs follow the convention in [ID Conventions](id-conventions.md):
+`CH-xx` for book chapters, `BP-xx` for blueprints and labs, `REF-xx` for
+reference implementations, and `PAT-xx` for patterns.
+
 ## Repository Layers
 
 | Layer | Path | Purpose | Should Contain | Should Avoid |
@@ -28,11 +32,11 @@ The project uses five broad runnable examples. Each example owns a family of pro
 
 | Example | Owns | Blueprint Coverage |
 | --- | --- | --- |
-| `examples/ai-gateway/` | Model access, routing, latency, cost, cache, fallback, rate limits, multi-region platform controls | `7.16`, `7.17`, `7.18`, `7.19`, `7.20`, `7.21`, `7.22`, `7.24`, `7.26` |
-| `examples/enterprise-rag/` | Retrieval, document ingestion, source permissions, citations, conflicting evidence, search, extraction | `7.3`, `7.7`, `7.11`, `7.14`, `7.23`, `7.25`, `7.31` |
-| `examples/agent-workflow/` | Bounded autonomy, planning, tool use, checkpoints, memory, action workflows, multi-agent execution | `7.1`, `7.2`, `7.4`, `7.8`, `7.12`, `7.13`, `7.15`, `7.27`, `7.29`, `7.30`, `7.34`, `7.35` |
+| `examples/ai-gateway/` | Model access, routing, latency, cost, cache, fallback, rate limits, multi-region platform controls | `BP-16`, `BP-17`, `BP-18`, `BP-19`, `BP-20`, `BP-21`, `BP-22`, `BP-24`, `BP-26` |
+| `examples/enterprise-rag/` | Retrieval, document ingestion, source permissions, citations, conflicting evidence, search, extraction | `BP-03`, `BP-07`, `BP-11`, `BP-14`, `BP-23`, `BP-25`, `BP-31` |
+| `examples/agent-workflow/` | Bounded autonomy, planning, tool use, checkpoints, memory, action workflows, multi-agent execution | `BP-01`, `BP-02`, `BP-04`, `BP-08`, `BP-12`, `BP-13`, `BP-15`, `BP-27`, `BP-29`, `BP-30`, `BP-34`, `BP-35` |
 | `examples/evaluation-harness/` | Golden sets, regression gates, judges, calibration, quality dashboards | Cross-cutting — supports all blueprints |
-| `examples/governance-moderation/` | Safety policy, regulated workflows, review queues, escalation, audit, fairness, moderation | `7.5`, `7.9`, `7.10`, `7.32`, `7.33`, `7.37` |
+| `examples/governance-moderation/` | Safety policy, regulated workflows, review queues, escalation, audit, fairness, moderation | `BP-05`, `BP-09`, `BP-10`, `BP-32`, `BP-33`, `BP-37` |
 
 Some blueprints touch more than one family. The owning example is where runnable code lives first. Secondary examples may reference the same pattern for related concerns.
 
@@ -47,7 +51,7 @@ examples/<owning-example>/labs/<blueprint-id>-<short-slug>/
 Example:
 
 ```text
-examples/ai-gateway/labs/07-16-latency-quality-router/
+examples/ai-gateway/labs/bp-16-latency-vs-quality/
 ```
 
 Use a lab when the blueprint needs concrete code but does not justify a new top-level example. Create a new top-level example only when the blueprint introduces an implementation family that cannot be taught through the existing five.

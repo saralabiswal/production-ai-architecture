@@ -17,17 +17,17 @@ Use this page for reading order. Use [Project Map](project-map.md) for repositor
 
 Learn the platform mechanics that every serious AI system needs.
 
-Recommended runnable companion: [AI Gateway](../examples/ai-gateway/) and the [7.16 Latency Quality Router lab](../examples/ai-gateway/labs/07-16-latency-quality-router/).
+Recommended runnable companion: [AI Gateway](../examples/ai-gateway/) and the [BP-16 Latency Quality Router lab](../examples/ai-gateway/labs/bp-16-latency-vs-quality/).
 
-- `7.16` Latency vs quality trade-offs
-- `7.17` Caching strategies for LLM applications
-- `7.18` Rate limiting and cost management
-- `7.19` Failover and fallback strategies
-- `7.20` High availability and fault tolerance
-- `7.21` Graceful degradation when the model is unavailable
-- `7.24` AI gateway/proxy for organization-wide LLM access
-- `7.26` Capacity planning
-- `7.22` Multi-region deployment
+- `BP-16` Latency vs quality trade-offs
+- `BP-17` Caching strategies for LLM applications
+- `BP-18` Rate limiting and cost management
+- `BP-19` Failover and fallback strategies
+- `BP-20` High availability and fault tolerance
+- `BP-21` Graceful degradation when the model is unavailable
+- `BP-24` AI gateway/proxy for organization-wide LLM access
+- `BP-26` Capacity planning
+- `BP-22` Multi-region deployment
 
 ## Phase 2: RAG and Knowledge Systems
 
@@ -35,13 +35,13 @@ Study retrieval, citations, conflict handling, document processing, and permissi
 
 Recommended runnable companion: [Enterprise RAG](../examples/enterprise-rag/).
 
-- `7.3` Enterprise document Q&A
-- `7.25` RAG with conflicting information across sources
-- `7.7` Multi-modal search
-- `7.11` Unstructured document extraction
-- `7.14` Legal document review
-- `7.31` Financial document processing
-- `7.23` E-commerce AI search
+- `BP-03` Enterprise document Q&A
+- `BP-25` RAG with conflicting information across sources
+- `BP-07` Multi-modal search
+- `BP-11` Unstructured document extraction
+- `BP-14` Legal document review
+- `BP-31` Financial document processing
+- `BP-23` E-commerce AI search
 
 ## Phase 3: Agentic Systems
 
@@ -49,15 +49,15 @@ Study planning, tools, memory, multi-tenancy, and bounded autonomy.
 
 Recommended runnable companion: [Agent Workflow](../examples/agent-workflow/).
 
-Start the implementation sequence with the [7.1 AI Coding Agent lab](../examples/agent-workflow/labs/07-01-ai-coding-agent/), then continue to the [7.2 Customer Support Chatbot lab](../examples/agent-workflow/labs/07-02-customer-support-chatbot/).
+Start the implementation sequence with the [BP-01 AI Coding Agent lab](../examples/agent-workflow/labs/bp-01-ai-coding-agent/), then continue to the [BP-02 Customer Support Chatbot lab](../examples/agent-workflow/labs/bp-02-customer-support-chatbot/).
 
-- `7.2` Customer support chatbot
-- `7.8` Email assistant
-- `7.15` Conversational AI with memory
-- `7.1` AI coding agent
-- `7.27` Multi-tenant custom chatbot platform
-- `7.34` AI voice assistant
-- `7.35` Multi-agent workflow system
+- `BP-02` Customer support chatbot
+- `BP-08` Email assistant
+- `BP-15` Conversational AI with memory
+- `BP-01` AI coding agent
+- `BP-27` Multi-tenant custom chatbot platform
+- `BP-34` AI voice assistant
+- `BP-35` Multi-agent workflow system
 
 ## Phase 4: Real-Time and Event-Driven AI
 
@@ -65,12 +65,12 @@ Study low-latency streams, prioritization, alerts, recommendations, transcriptio
 
 Recommended runnable companions: [AI Gateway](../examples/ai-gateway/) for low-latency platform controls, [Agent Workflow](../examples/agent-workflow/) for action workflows, and [Governance Moderation](../examples/governance-moderation/) for live safety review.
 
-- `7.6` Real-time recommendation system
-- `7.28` Meeting summarizer at scale
-- `7.29` Priority notification system
-- `7.30` Cloud infrastructure anomaly detection
-- `7.36` Real-time transcription
-- `7.37` Live streaming content moderation
+- `BP-06` Real-time recommendation system
+- `BP-28` Meeting summarizer at scale
+- `BP-29` Priority notification system
+- `BP-30` Cloud infrastructure anomaly detection
+- `BP-36` Real-time transcription
+- `BP-37` Live streaming content moderation
 
 ## Phase 5: Governance-Heavy AI
 
@@ -78,10 +78,10 @@ Study systems where auditability, fairness, compliance, and human review dominat
 
 Recommended runnable companions: [Governance Moderation](../examples/governance-moderation/) and [Evaluation Harness](../examples/evaluation-harness/).
 
-- `7.5` Content moderation
-- `7.9` Medical diagnosis assistant
-- `7.10` LLM-powered fraud detection
-- `7.14` Legal document review
-- `7.31` Financial document processing
-- `7.32` Dynamic pricing engine
-- `7.33` Resume screening at 100K applications per week
+- `BP-05` Content moderation
+- `BP-09` Medical diagnosis assistant
+- `BP-10` LLM-powered fraud detection
+- `BP-14` Legal document review
+- `BP-31` Financial document processing
+- `BP-32` Dynamic pricing engine
+- `BP-33` Resume screening at 100K applications per week

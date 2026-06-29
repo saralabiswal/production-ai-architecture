@@ -1,4 +1,4 @@
-BOOK_TITLE := production-ai-architecture-blueprints
+BOOK_TITLE := production-ai-architecture
 BOOK_FILES := $(shell grep -v '^[[:space:]]*$$' book/book-files.txt)
 BOOK_METADATA := book/metadata.yaml
 BOOK_BUILD := book/build

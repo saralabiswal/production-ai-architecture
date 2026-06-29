@@ -26,11 +26,14 @@ build/
 
 # Generated artifacts
 coverage/
-book/build/
 site/
 .cache/
 /chapter-1-gpt-context.zip
 /chapter-1-gpt-core-context.zip
+
+# Local source/planning artifacts for book writing.
+book/
+docs/design/
 
 # Local HTML reading copies generated from Markdown.
 # Existing verifier/demo HTML files are explicitly kept visible below.
@@ -38,7 +41,7 @@ site/
 !docs/diagrams/**/diagrams.html
 !docs/templates/diagram-package/diagrams.html
 !examples/ai-gateway/web/index.html
-!examples/ai-gateway/labs/07-16-latency-quality-router/web/index.html
+!examples/ai-gateway/labs/bp-16-latency-vs-quality/web/index.html
 
 # Local project tracking
 .project-tracking/

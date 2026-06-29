@@ -9,10 +9,10 @@
 | LinkedIn | https://www.linkedin.com/in/saralabiswal |
 | GitHub | https://github.com/saralabiswal |
 
-Diagram package for blueprint `7.14` and the runnable lab in:
+Diagram package for blueprint `BP-14` and the runnable lab in:
 
 ```text
-examples/enterprise-rag/labs/07-14-legal-document-review/
+examples/enterprise-rag/labs/bp-14-legal-document-review/
 ```
 
 ## Views

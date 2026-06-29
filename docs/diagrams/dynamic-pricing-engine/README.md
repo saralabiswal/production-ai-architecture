@@ -9,7 +9,7 @@
 | LinkedIn | https://www.linkedin.com/in/saralabiswal |
 | GitHub | https://github.com/saralabiswal |
 
-This package documents blueprint `7.32` and the runnable dynamic pricing engine lab.
+This package documents blueprint `BP-32` and the runnable dynamic pricing engine lab.
 
 ## Views
 

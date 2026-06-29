@@ -57,18 +57,18 @@ For implementation-level learning, use:
 
 ## Blueprint Labs
 
-- [7.1 AI Coding Agent](labs/07-01-ai-coding-agent/)
-- [7.2 Customer Support Chatbot](labs/07-02-customer-support-chatbot/)
-- [7.4 Code Generation and Review](labs/07-04-code-generation-review/)
-- [7.8 AI-powered Email Assistant](labs/07-08-email-assistant/)
-- [7.12 Personalized Learning Assistant](labs/07-12-personalized-learning-assistant/)
-- [7.13 Automated Code Migration](labs/07-13-automated-code-migration/)
-- [7.15 Conversational AI Memory](labs/07-15-conversational-ai-memory/)
-- [7.27 Multi-tenant Chatbot Platform](labs/07-27-multi-tenant-chatbot-platform/)
-- [7.29 Priority Notification System](labs/07-29-priority-notification-system/)
-- [7.30 Cloud Anomaly Detection](labs/07-30-cloud-anomaly-detection/)
-- [7.34 Voice Assistant](labs/07-34-voice-assistant/)
-- [7.35 Multi-agent Workflow System](labs/07-35-multi-agent-workflow-system/)
+- [BP-01 AI Coding Agent](labs/bp-01-ai-coding-agent/)
+- [BP-02 Customer Support Chatbot](labs/bp-02-customer-support-chatbot/)
+- [BP-04 Code Generation and Review](labs/bp-04-code-generation-and-review/)
+- [BP-08 AI-powered Email Assistant](labs/bp-08-email-assistant/)
+- [BP-12 Personalized Learning Assistant](labs/bp-12-personalized-learning-assistant/)
+- [BP-13 Automated Code Migration](labs/bp-13-automated-code-migration/)
+- [BP-15 Conversational AI Memory](labs/bp-15-conversational-ai-memory/)
+- [BP-27 Multi-tenant Chatbot Platform](labs/bp-27-multi-tenant-chatbot-platform/)
+- [BP-29 Priority Notification System](labs/bp-29-priority-notification-system/)
+- [BP-30 Cloud Anomaly Detection](labs/bp-30-cloud-anomaly-detection/)
+- [BP-34 Voice Assistant](labs/bp-34-voice-assistant/)
+- [BP-35 Multi-agent Workflow System](labs/bp-35-multi-agent-workflow-system/)
 
 ## Run Tests
 
@@ -100,18 +100,18 @@ OK
 
 ## Related Blueprints
 
-- [7.1 AI coding agent](../../docs/blueprints/07-01-ai-coding-agent.md)
-- [7.2 Customer support chatbot](../../docs/blueprints/07-02-customer-support-chatbot.md)
-- [7.4 Code generation and review](../../docs/blueprints/07-04-code-generation-and-review.md)
-- [7.8 Email assistant](../../docs/blueprints/07-08-email-assistant.md)
-- [7.12 Personalized learning assistant](../../docs/blueprints/07-12-personalized-learning-assistant.md)
-- [7.13 Automated code migration](../../docs/blueprints/07-13-automated-code-migration.md)
-- [7.15 Conversational memory](../../docs/blueprints/07-15-conversational-ai-memory.md)
-- [7.27 Multi-tenant chatbot platform](../../docs/blueprints/07-27-multi-tenant-chatbot-platform.md)
-- [7.29 Priority notification system](../../docs/blueprints/07-29-priority-notification-system.md)
-- [7.30 Cloud anomaly detection](../../docs/blueprints/07-30-cloud-anomaly-detection.md)
-- [7.34 Voice assistant](../../docs/blueprints/07-34-voice-assistant.md)
-- [7.35 Multi-agent workflow system](../../docs/blueprints/07-35-multi-agent-workflow-system.md)
+- [BP-01 AI coding agent](../../docs/blueprints/bp-01-ai-coding-agent.md)
+- [BP-02 Customer support chatbot](../../docs/blueprints/bp-02-customer-support-chatbot.md)
+- [BP-04 Code generation and review](../../docs/blueprints/bp-04-code-generation-and-review.md)
+- [BP-08 Email assistant](../../docs/blueprints/bp-08-email-assistant.md)
+- [BP-12 Personalized learning assistant](../../docs/blueprints/bp-12-personalized-learning-assistant.md)
+- [BP-13 Automated code migration](../../docs/blueprints/bp-13-automated-code-migration.md)
+- [BP-15 Conversational memory](../../docs/blueprints/bp-15-conversational-ai-memory.md)
+- [BP-27 Multi-tenant chatbot platform](../../docs/blueprints/bp-27-multi-tenant-chatbot-platform.md)
+- [BP-29 Priority notification system](../../docs/blueprints/bp-29-priority-notification-system.md)
+- [BP-30 Cloud anomaly detection](../../docs/blueprints/bp-30-cloud-anomaly-detection.md)
+- [BP-34 Voice assistant](../../docs/blueprints/bp-34-voice-assistant.md)
+- [BP-35 Multi-agent workflow system](../../docs/blueprints/bp-35-multi-agent-workflow-system.md)
 
 ## Production Hardening
 

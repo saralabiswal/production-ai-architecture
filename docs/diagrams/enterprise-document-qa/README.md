@@ -9,7 +9,7 @@
 | LinkedIn | https://www.linkedin.com/in/saralabiswal |
 | GitHub | https://github.com/saralabiswal |
 
-Diagram package for blueprint `7.3` and the runnable Enterprise Document Q&A lab.
+Diagram package for blueprint `BP-03` and the runnable Enterprise Document Q&A lab.
 
 Files:
 

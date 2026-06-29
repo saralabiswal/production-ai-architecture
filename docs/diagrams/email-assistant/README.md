@@ -9,10 +9,10 @@
 | LinkedIn | https://www.linkedin.com/in/saralabiswal |
 | GitHub | https://github.com/saralabiswal |
 
-Diagram package for blueprint `7.8` and the runnable lab in:
+Diagram package for blueprint `BP-08` and the runnable lab in:
 
 ```text
-examples/agent-workflow/labs/07-08-email-assistant/
+examples/agent-workflow/labs/bp-08-email-assistant/
 ```
 
 ## Views

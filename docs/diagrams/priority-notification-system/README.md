@@ -9,10 +9,10 @@
 | LinkedIn | https://www.linkedin.com/in/saralabiswal |
 | GitHub | https://github.com/saralabiswal |
 
-Diagram package for blueprint `7.29` and the runnable lab in:
+Diagram package for blueprint `BP-29` and the runnable lab in:
 
 ```text
-examples/agent-workflow/labs/07-29-priority-notification-system/
+examples/agent-workflow/labs/bp-29-priority-notification-system/
 ```
 
 ## Views

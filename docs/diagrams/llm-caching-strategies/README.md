@@ -9,10 +9,10 @@
 | LinkedIn | https://www.linkedin.com/in/saralabiswal |
 | GitHub | https://github.com/saralabiswal |
 
-Diagram package for blueprint `7.17` and the runnable lab in:
+Diagram package for blueprint `BP-17` and the runnable lab in:
 
 ```text
-examples/ai-gateway/labs/07-17-llm-caching-strategies/
+examples/ai-gateway/labs/bp-17-llm-caching-strategies/
 ```
 
 ## Views

@@ -26,13 +26,13 @@ AI systems need explicit controls for latency, quality, and spend.
 
 ## Used By
 
-- `7.16` Latency vs quality
-- `7.17` Caching
-- `7.18` Rate limiting and cost management
-- `7.26` Capacity planning
+- `BP-16` Latency vs quality
+- `BP-17` Caching
+- `BP-18` Rate limiting and cost management
+- `BP-26` Capacity planning
 
 ## Reference Implementation
 
-The runnable implementation for `7.16` lives in:
+The runnable implementation for `BP-16` lives in:
 
-[examples/ai-gateway/labs/07-16-latency-quality-router](../../examples/ai-gateway/labs/07-16-latency-quality-router/)
+[examples/ai-gateway/labs/bp-16-latency-vs-quality](../../examples/ai-gateway/labs/bp-16-latency-vs-quality/)

@@ -9,7 +9,7 @@
 | LinkedIn | https://www.linkedin.com/in/saralabiswal |
 | GitHub | https://github.com/saralabiswal |
 
-This package documents blueprint `7.37` and the runnable live streaming content moderation lab.
+This package documents blueprint `BP-37` and the runnable live streaming content moderation lab.
 
 ## Views
 

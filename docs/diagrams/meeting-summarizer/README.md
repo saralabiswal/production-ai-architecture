@@ -9,10 +9,10 @@
 | LinkedIn | https://www.linkedin.com/in/saralabiswal |
 | GitHub | https://github.com/saralabiswal |
 
-Diagram package for blueprint `7.28` and the runnable lab in:
+Diagram package for blueprint `BP-28` and the runnable lab in:
 
 ```text
-examples/enterprise-rag/labs/07-28-meeting-summarizer/
+examples/enterprise-rag/labs/bp-28-meeting-summarizer/
 ```
 
 ## Views

@@ -9,7 +9,7 @@
 | LinkedIn | https://www.linkedin.com/in/saralabiswal |
 | GitHub | https://github.com/saralabiswal |
 
-This package documents blueprint `7.34` and the runnable voice assistant lab.
+This package documents blueprint `BP-34` and the runnable voice assistant lab.
 
 ## Views
 

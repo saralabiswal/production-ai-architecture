@@ -9,7 +9,7 @@
 | LinkedIn | https://www.linkedin.com/in/saralabiswal |
 | GitHub | https://github.com/saralabiswal |
 
-Diagram package for blueprint `7.6` and the runnable Real-time AI Recommendation lab.
+Diagram package for blueprint `BP-06` and the runnable Real-time AI Recommendation lab.
 
 Files:
 

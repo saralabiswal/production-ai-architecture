@@ -9,7 +9,7 @@
 | LinkedIn | https://www.linkedin.com/in/saralabiswal |
 | GitHub | https://github.com/saralabiswal |
 
-This package supports blueprint `7.24` and the reusable AI gateway pattern.
+This package supports blueprint `BP-24` and the reusable AI gateway pattern.
 
 ## Views
 

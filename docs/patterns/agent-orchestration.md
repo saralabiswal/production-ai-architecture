@@ -24,11 +24,11 @@ Agent orchestration coordinates planning, tool use, checkpoints, memory, validat
 
 ## Used By
 
-- `7.1` AI coding agent
-- `7.2` Customer support chatbot
-- `7.8` Email assistant
-- `7.15` Conversational memory
-- `7.27` Multi-tenant chatbot platform
-- `7.34` Voice assistant
-- `7.35` Multi-agent workflow system
+- `BP-01` AI coding agent
+- `BP-02` Customer support chatbot
+- `BP-08` Email assistant
+- `BP-15` Conversational memory
+- `BP-27` Multi-tenant chatbot platform
+- `BP-34` Voice assistant
+- `BP-35` Multi-agent workflow system
 

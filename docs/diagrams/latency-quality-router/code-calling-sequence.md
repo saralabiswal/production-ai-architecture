@@ -9,7 +9,7 @@
 | LinkedIn | https://www.linkedin.com/in/saralabiswal |
 | GitHub | https://github.com/saralabiswal |
 
-This view maps blueprint `7.16` to the concrete methods in `examples/ai-gateway/labs/07-16-latency-quality-router`.
+This view maps blueprint `BP-16` to the concrete methods in `examples/ai-gateway/labs/bp-16-latency-vs-quality`.
 
 ```mermaid
 sequenceDiagram

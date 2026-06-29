@@ -9,7 +9,7 @@
 | LinkedIn | https://www.linkedin.com/in/saralabiswal |
 | GitHub | https://github.com/saralabiswal |
 
-This package supports `examples/ai-gateway/labs/07-16-latency-quality-router` and blueprint `7.16`.
+This package supports `examples/ai-gateway/labs/bp-16-latency-vs-quality` and blueprint `BP-16`.
 
 ## Views
 
@@ -21,4 +21,4 @@ This package supports `examples/ai-gateway/labs/07-16-latency-quality-router` an
 
 ## Reading Order
 
-Start with the logical view to understand the control responsibilities. Use the runtime sequence to inspect one request. Use the code calling sequence while reading `examples/ai-gateway/labs/07-16-latency-quality-router/app/service.py`.
+Start with the logical view to understand the control responsibilities. Use the runtime sequence to inspect one request. Use the code calling sequence while reading `examples/ai-gateway/labs/bp-16-latency-vs-quality/app/service.py`.

@@ -9,10 +9,10 @@
 | LinkedIn | https://www.linkedin.com/in/saralabiswal |
 | GitHub | https://github.com/saralabiswal |
 
-Diagram package for blueprint `7.13` and the runnable lab in:
+Diagram package for blueprint `BP-13` and the runnable lab in:
 
 ```text
-examples/agent-workflow/labs/07-13-automated-code-migration/
+examples/agent-workflow/labs/bp-13-automated-code-migration/
 ```
 
 ## Views

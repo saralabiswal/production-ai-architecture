@@ -9,7 +9,7 @@
 | LinkedIn | https://www.linkedin.com/in/saralabiswal |
 | GitHub | https://github.com/saralabiswal |
 
-This package documents blueprint `7.36` and the runnable real-time transcription lab.
+This package documents blueprint `BP-36` and the runnable real-time transcription lab.
 
 ## Views
 

@@ -9,10 +9,10 @@
 | LinkedIn | https://www.linkedin.com/in/saralabiswal |
 | GitHub | https://github.com/saralabiswal |
 
-Diagram package for blueprint `7.7` and the runnable lab in:
+Diagram package for blueprint `BP-07` and the runnable lab in:
 
 ```text
-examples/enterprise-rag/labs/07-07-multimodal-search/
+examples/enterprise-rag/labs/bp-07-multimodal-search/
 ```
 
 ## Views

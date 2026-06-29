@@ -24,12 +24,12 @@ Governance controls determine when AI output can be returned directly, degraded,
 
 ## Used By
 
-- `7.5` Content moderation
-- `7.9` Medical diagnosis assistant
-- `7.10` Fraud detection
-- `7.14` Legal review
-- `7.31` Financial document processing
-- `7.32` Dynamic pricing
-- `7.33` Resume screening
-- `7.37` Live content moderation
+- `BP-05` Content moderation
+- `BP-09` Medical diagnosis assistant
+- `BP-10` Fraud detection
+- `BP-14` Legal review
+- `BP-31` Financial document processing
+- `BP-32` Dynamic pricing
+- `BP-33` Resume screening
+- `BP-37` Live content moderation
 

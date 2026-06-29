@@ -9,10 +9,10 @@
 | LinkedIn | https://www.linkedin.com/in/saralabiswal |
 | GitHub | https://github.com/saralabiswal |
 
-Diagram package for blueprint `7.12` and the runnable lab in:
+Diagram package for blueprint `BP-12` and the runnable lab in:
 
 ```text
-examples/agent-workflow/labs/07-12-personalized-learning-assistant/
+examples/agent-workflow/labs/bp-12-personalized-learning-assistant/
 ```
 
 ## Views

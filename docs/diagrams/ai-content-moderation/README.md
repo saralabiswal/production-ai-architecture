@@ -9,7 +9,7 @@
 | LinkedIn | https://www.linkedin.com/in/saralabiswal |
 | GitHub | https://github.com/saralabiswal |
 
-Diagram package for blueprint `7.5` and the runnable AI Content Moderation lab.
+Diagram package for blueprint `BP-05` and the runnable AI Content Moderation lab.
 
 Files:
 

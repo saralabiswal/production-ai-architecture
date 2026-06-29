@@ -9,7 +9,7 @@
 | LinkedIn | https://www.linkedin.com/in/saralabiswal |
 | GitHub | https://github.com/saralabiswal |
 
-This package documents blueprint `7.35` and the runnable multi-agent workflow lab.
+This package documents blueprint `BP-35` and the runnable multi-agent workflow lab.
 
 ## Views
 

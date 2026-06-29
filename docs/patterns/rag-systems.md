@@ -26,11 +26,11 @@ RAG systems combine retrieval, source grounding, and generation. In production, 
 
 ## Used By
 
-- `7.3` Enterprise document Q&A
-- `7.7` Multi-modal search
-- `7.11` Unstructured document extraction
-- `7.14` Legal document review
-- `7.23` E-commerce search
-- `7.25` Conflicting-source RAG
-- `7.31` Financial document processing
+- `BP-03` Enterprise document Q&A
+- `BP-07` Multi-modal search
+- `BP-11` Unstructured document extraction
+- `BP-14` Legal document review
+- `BP-23` E-commerce search
+- `BP-25` Conflicting-source RAG
+- `BP-31` Financial document processing
 
