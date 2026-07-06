@@ -11,7 +11,7 @@ A systems architecture guide for building AI gateways, Enterprise RAG, agent wor
 | **Author** | Sarala Biswal |
 | **LinkedIn** | [linkedin.com/in/saralabiswal](https://www.linkedin.com/in/saralabiswal) |
 | **GitHub** | [github.com/saralabiswal](https://github.com/saralabiswal) |
-| **Book** | *Production AI Architecture* |
+| **Book** | *[Production AI Architecture](https://www.amazon.com/dp/B0H7P2R48Y)* |
 
 ---
 
